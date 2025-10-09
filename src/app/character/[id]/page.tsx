@@ -1,11 +1,13 @@
 "use client";
 
 import TremorTooltip from "@/components/TremorTooltip";
+import { egoApi, identityApi } from "@/lib/api/client";
 import Image from "next/image";
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-// Mock character data with detailed information
+// Mock character data with detailed information (kept for reference)
+/*
 const characterData = {
   1: {
     id: 1,
@@ -396,21 +398,122 @@ const characterData = {
     ],
   },
 };
+*/
 
 export default function CharacterPage() {
   const params = useParams();
   const characterId = parseInt(params.id as string);
   const [activeTab, setActiveTab] = useState("summary");
 
-  const character = characterData[characterId as keyof typeof characterData];
+  // State for database data
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const [character, setCharacter] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  if (!character) {
+  // Fetch character data from database
+  useEffect(() => {
+    const fetchCharacter = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+
+        // Try to fetch as identity first, then as EGO
+        const [identityResponse, egoResponse] = await Promise.all([
+          identityApi.getById(characterId),
+          egoApi.getById(characterId),
+        ]);
+
+        if (identityResponse.success) {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const identity = identityResponse.data as any;
+          setCharacter({
+            id: identity.id,
+            name: identity.sinnerName || "Unknown",
+            identityName: identity.name,
+            sinner: identity.sinnerName || "Unknown",
+            rarity: identity.rarity.toString(),
+            typing: identity.typing || "Slash",
+            specialty: identity.specialty || "None",
+            level: 1, // Default level
+            hp: identity.hp || 100,
+            sanity: 0,
+            speed: `${identity.speedMin || 4}-${identity.speedMax || 7}`,
+            defense: identity.defense || 0,
+            resistances: {
+              slash: "Normal [x1]",
+              blunt: "Normal [x1]",
+              pierce: "Normal [x1]",
+            },
+            art: "🎭",
+            skills: [], // Will need to fetch skills separately
+            passives: [], // Will need to fetch passives separately
+            egos: [], // Will need to fetch EGOs separately
+            imagePath: identity.imagePath,
+          });
+        } else if (egoResponse.success) {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const ego = egoResponse.data as any;
+          setCharacter({
+            id: ego.id,
+            name: ego.sinnerName || "Unknown",
+            identityName: ego.name,
+            sinner: ego.sinnerName || "Unknown",
+            rarity: ego.rarity || "00",
+            typing: ego.typing || "Slash",
+            specialty: ego.specialty || "None",
+            level: 1,
+            hp: 100,
+            sanity: ego.sanityConsumption || 0,
+            speed: "4-7",
+            defense: 0,
+            resistances: {
+              slash: "Normal [x1]",
+              blunt: "Normal [x1]",
+              pierce: "Normal [x1]",
+            },
+            art: "🎭",
+            skills: [], // Will need to fetch skills separately
+            passives: [],
+            egos: [],
+            imagePath: ego.imagePath,
+          });
+        } else {
+          setError("Character not found");
+        }
+      } catch (err) {
+        setError(
+          err instanceof Error ? err.message : "Failed to fetch character"
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCharacter();
+  }, [characterId]);
+
+  // Loading state
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-ripe-lemon mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading character data...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Error state
+  if (error || !character) {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-nero mb-4">
             Character Not Found
           </h1>
+          <p className="text-gray-600 mb-4">{error || "Character not found"}</p>
           <a href="/search" className="limbus-button">
             Back to Search
           </a>
@@ -571,7 +674,7 @@ export default function CharacterPage() {
                     E.G.O Slots
                   </h4>
                   <div className="grid grid-cols-5 gap-2 w-full">
-                    {character.egos.map((ego, index) => (
+                    {character.egos.map((ego: any, index: number) => (
                       <div
                         key={index}
                         className="bg-gray-700 p-2 rounded-lg text-center"
@@ -602,7 +705,7 @@ export default function CharacterPage() {
                     Skills
                   </h4>
                   <div className="grid grid-cols-4 gap-2 w-full">
-                    {character.skills.map((skill, index) => (
+                    {character.skills.map((skill: any, index: number) => (
                       <div
                         key={index}
                         className="bg-gray-700 p-2 rounded-lg text-center"
@@ -629,7 +732,7 @@ export default function CharacterPage() {
                   Skills
                 </h3>
                 <div className="space-y-3">
-                  {character.skills.map((skill, index) => (
+                  {character.skills.map((skill: any, index: number) => (
                     <div key={index} className="bg-gray-700 p-3 rounded-lg">
                       <div className="flex items-start gap-3">
                         <div className="w-12 h-12 bg-nero rounded-lg flex items-center justify-center border-2 border-ripe-lemon">
@@ -663,19 +766,21 @@ export default function CharacterPage() {
                             </span>
                           </div>
                           <div className="space-y-1">
-                            {skill.effects.map((effect, effectIndex) => (
-                              <div
-                                key={effectIndex}
-                                className="flex items-center gap-2 text-xs"
-                              >
-                                <div className="w-4 h-4 bg-gray-600 rounded flex items-center justify-center text-xs text-white">
-                                  {effectIndex + 1}
+                            {skill.effects.map(
+                              (effect: any, effectIndex: number) => (
+                                <div
+                                  key={effectIndex}
+                                  className="flex items-center gap-2 text-xs"
+                                >
+                                  <div className="w-4 h-4 bg-gray-600 rounded flex items-center justify-center text-xs text-white">
+                                    {effectIndex + 1}
+                                  </div>
+                                  <span className="text-green-400 text-xs">
+                                    {renderEffectText(effect)}
+                                  </span>
                                 </div>
-                                <span className="text-green-400 text-xs">
-                                  {renderEffectText(effect)}
-                                </span>
-                              </div>
-                            ))}
+                              )
+                            )}
                           </div>
                         </div>
                       </div>
@@ -691,7 +796,7 @@ export default function CharacterPage() {
                   E.G.O
                 </h3>
                 <div className="space-y-3">
-                  {character.egos.map((ego, index) => (
+                  {character.egos.map((ego: any, index: number) => (
                     <div key={index} className="bg-gray-700 p-3 rounded-lg">
                       <div className="flex items-start gap-3">
                         <div className="w-12 h-12 bg-nero rounded-lg flex items-center justify-center border-2 border-ripe-lemon">
@@ -728,19 +833,21 @@ export default function CharacterPage() {
                             </span>
                           </div>
                           <div className="space-y-1 mb-2">
-                            {ego.effects.map((effect, effectIndex) => (
-                              <div
-                                key={effectIndex}
-                                className="flex items-center gap-2 text-xs"
-                              >
-                                <div className="w-4 h-4 bg-gray-600 rounded-full flex items-center justify-center text-xs text-white">
-                                  {effectIndex + 1}
+                            {ego.effects.map(
+                              (effect: any, effectIndex: number) => (
+                                <div
+                                  key={effectIndex}
+                                  className="flex items-center gap-2 text-xs"
+                                >
+                                  <div className="w-4 h-4 bg-gray-600 rounded-full flex items-center justify-center text-xs text-white">
+                                    {effectIndex + 1}
+                                  </div>
+                                  <span className="text-green-400 text-xs">
+                                    {renderEffectText(effect)}
+                                  </span>
                                 </div>
-                                <span className="text-green-400 text-xs">
-                                  {renderEffectText(effect)}
-                                </span>
-                              </div>
-                            ))}
+                              )
+                            )}
                           </div>
                           {ego.passives && ego.passives.length > 0 && (
                             <div className="mt-2">
@@ -748,30 +855,35 @@ export default function CharacterPage() {
                                 Passives:
                               </h5>
                               <div className="space-y-1">
-                                {ego.passives.map((passive, passiveIndex) => (
-                                  <div key={passiveIndex} className="text-xs">
-                                    <div className="font-semibold text-white mb-1">
-                                      {passive.name}
-                                    </div>
-                                    <div className="space-y-1">
-                                      {passive.effects.map(
-                                        (effect, effectIndex) => (
-                                          <div
-                                            key={effectIndex}
-                                            className="flex items-center gap-2 text-xs"
-                                          >
-                                            <div className="w-3 h-3 bg-gray-600 rounded-full flex items-center justify-center text-xs text-white">
-                                              {effectIndex + 1}
+                                {ego.passives.map(
+                                  (passive: any, passiveIndex: number) => (
+                                    <div key={passiveIndex} className="text-xs">
+                                      <div className="font-semibold text-white mb-1">
+                                        {passive.name}
+                                      </div>
+                                      <div className="space-y-1">
+                                        {passive.effects.map(
+                                          (
+                                            effect: any,
+                                            effectIndex: number
+                                          ) => (
+                                            <div
+                                              key={effectIndex}
+                                              className="flex items-center gap-2 text-xs"
+                                            >
+                                              <div className="w-3 h-3 bg-gray-600 rounded-full flex items-center justify-center text-xs text-white">
+                                                {effectIndex + 1}
+                                              </div>
+                                              <span className="text-blue-400 text-xs">
+                                                {renderEffectText(effect)}
+                                              </span>
                                             </div>
-                                            <span className="text-blue-400 text-xs">
-                                              {renderEffectText(effect)}
-                                            </span>
-                                          </div>
-                                        )
-                                      )}
+                                          )
+                                        )}
+                                      </div>
                                     </div>
-                                  </div>
-                                ))}
+                                  )
+                                )}
                               </div>
                             </div>
                           )}
@@ -790,7 +902,7 @@ export default function CharacterPage() {
                                       {getResourceIcon(resource)}
                                     </span>
                                     <span className="text-xs text-white">
-                                      {amount}
+                                      {String(amount)}
                                     </span>
                                   </div>
                                 )
@@ -962,7 +1074,7 @@ export default function CharacterPage() {
                     E.G.O Slots
                   </h4>
                   <div className="grid grid-cols-5 gap-1 w-full">
-                    {character.egos.map((ego, index) => (
+                    {character.egos.map((ego: any, index: number) => (
                       <div
                         key={index}
                         className="bg-gray-700 p-2 rounded-lg text-center"
@@ -993,7 +1105,7 @@ export default function CharacterPage() {
                     Skills
                   </h4>
                   <div className="grid grid-cols-4 gap-1 w-full">
-                    {character.skills.map((skill, index) => (
+                    {character.skills.map((skill: any, index: number) => (
                       <div
                         key={index}
                         className="bg-gray-700 p-2 rounded-lg text-center"
@@ -1020,7 +1132,7 @@ export default function CharacterPage() {
                   Skills
                 </h3>
                 <div className="space-y-2">
-                  {character.skills.map((skill, index) => (
+                  {character.skills.map((skill: any, index: number) => (
                     <div key={index} className="bg-gray-700 p-2 rounded-lg">
                       <div className="flex items-start gap-2">
                         <div className="w-8 h-8 bg-nero rounded-lg flex items-center justify-center border-2 border-ripe-lemon">
@@ -1054,19 +1166,21 @@ export default function CharacterPage() {
                             </span>
                           </div>
                           <div className="space-y-1">
-                            {skill.effects.map((effect, effectIndex) => (
-                              <div
-                                key={effectIndex}
-                                className="flex items-center gap-2 text-xs"
-                              >
-                                <div className="w-3 h-3 bg-gray-600 rounded flex items-center justify-center text-xs text-white">
-                                  {effectIndex + 1}
+                            {skill.effects.map(
+                              (effect: any, effectIndex: number) => (
+                                <div
+                                  key={effectIndex}
+                                  className="flex items-center gap-2 text-xs"
+                                >
+                                  <div className="w-3 h-3 bg-gray-600 rounded flex items-center justify-center text-xs text-white">
+                                    {effectIndex + 1}
+                                  </div>
+                                  <span className="text-green-400 text-xs">
+                                    {renderEffectText(effect)}
+                                  </span>
                                 </div>
-                                <span className="text-green-400 text-xs">
-                                  {renderEffectText(effect)}
-                                </span>
-                              </div>
-                            ))}
+                              )
+                            )}
                           </div>
                         </div>
                       </div>
@@ -1082,7 +1196,7 @@ export default function CharacterPage() {
                   E.G.O
                 </h3>
                 <div className="space-y-2">
-                  {character.egos.map((ego, index) => (
+                  {character.egos.map((ego: any, index: number) => (
                     <div key={index} className="bg-gray-700 p-2 rounded-lg">
                       <div className="flex items-start gap-2">
                         <div className="w-8 h-8 bg-nero rounded-lg flex items-center justify-center border-2 border-ripe-lemon">
@@ -1119,19 +1233,21 @@ export default function CharacterPage() {
                             </span>
                           </div>
                           <div className="space-y-1 mb-2">
-                            {ego.effects.map((effect, effectIndex) => (
-                              <div
-                                key={effectIndex}
-                                className="flex items-center gap-2 text-xs"
-                              >
-                                <div className="w-3 h-3 bg-gray-600 rounded-full flex items-center justify-center text-xs text-white">
-                                  {effectIndex + 1}
+                            {ego.effects.map(
+                              (effect: any, effectIndex: number) => (
+                                <div
+                                  key={effectIndex}
+                                  className="flex items-center gap-2 text-xs"
+                                >
+                                  <div className="w-3 h-3 bg-gray-600 rounded-full flex items-center justify-center text-xs text-white">
+                                    {effectIndex + 1}
+                                  </div>
+                                  <span className="text-green-400 text-xs">
+                                    {renderEffectText(effect)}
+                                  </span>
                                 </div>
-                                <span className="text-green-400 text-xs">
-                                  {renderEffectText(effect)}
-                                </span>
-                              </div>
-                            ))}
+                              )
+                            )}
                           </div>
                           {ego.passives && ego.passives.length > 0 && (
                             <div className="mt-1">
@@ -1139,30 +1255,35 @@ export default function CharacterPage() {
                                 Passives:
                               </h5>
                               <div className="space-y-1">
-                                {ego.passives.map((passive, passiveIndex) => (
-                                  <div key={passiveIndex} className="text-xs">
-                                    <div className="font-semibold text-white mb-1">
-                                      {passive.name}
-                                    </div>
-                                    <div className="space-y-1">
-                                      {passive.effects.map(
-                                        (effect, effectIndex) => (
-                                          <div
-                                            key={effectIndex}
-                                            className="flex items-center gap-2 text-xs"
-                                          >
-                                            <div className="w-2 h-2 bg-gray-600 rounded-full flex items-center justify-center text-xs text-white">
-                                              {effectIndex + 1}
+                                {ego.passives.map(
+                                  (passive: any, passiveIndex: number) => (
+                                    <div key={passiveIndex} className="text-xs">
+                                      <div className="font-semibold text-white mb-1">
+                                        {passive.name}
+                                      </div>
+                                      <div className="space-y-1">
+                                        {passive.effects.map(
+                                          (
+                                            effect: any,
+                                            effectIndex: number
+                                          ) => (
+                                            <div
+                                              key={effectIndex}
+                                              className="flex items-center gap-2 text-xs"
+                                            >
+                                              <div className="w-2 h-2 bg-gray-600 rounded-full flex items-center justify-center text-xs text-white">
+                                                {effectIndex + 1}
+                                              </div>
+                                              <span className="text-blue-400 text-xs">
+                                                {renderEffectText(effect)}
+                                              </span>
                                             </div>
-                                            <span className="text-blue-400 text-xs">
-                                              {renderEffectText(effect)}
-                                            </span>
-                                          </div>
-                                        )
-                                      )}
+                                          )
+                                        )}
+                                      </div>
                                     </div>
-                                  </div>
-                                ))}
+                                  )
+                                )}
                               </div>
                             </div>
                           )}
@@ -1181,7 +1302,7 @@ export default function CharacterPage() {
                                       {getResourceIcon(resource)}
                                     </span>
                                     <span className="text-xs text-white">
-                                      {amount}
+                                      {String(amount)}
                                     </span>
                                   </div>
                                 )
@@ -1229,7 +1350,7 @@ function getResourceIcon(resource: string): string {
 // Helper function to render effect text with Tremor tooltips
 function renderEffectText(effect: string) {
   const parts = effect.split(/(Tremor)/g);
-  return parts.map((part, index) => {
+  return parts.map((part: any, index: number) => {
     if (part === "Tremor") {
       return <TremorTooltip key={index}>Tremor</TremorTooltip>;
     }

@@ -1,178 +1,20 @@
 "use client";
 
+import { egoApi, identityApi } from "@/lib/api/client";
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-// Mock data for IDs and EGOs
-const identities = [
-  {
-    id: 1,
-    name: "Yi Sang - Blade Lineage",
-    type: "ID",
-    rarity: "000",
-    typing: "Slash",
-    sinner: "Yi Sang",
-    specialty: "Tremor",
-  },
-  {
-    id: 2,
-    name: "Faust - Lobotomy Corp",
-    type: "ID",
-    rarity: "00",
-    typing: "Pierce",
-    sinner: "Faust",
-    specialty: "Sinking",
-  },
-  {
-    id: 3,
-    name: "Don Quixote - W Corp",
-    type: "ID",
-    rarity: "000",
-    typing: "Blunt",
-    sinner: "Don Quixote",
-    specialty: "Charge",
-  },
-  {
-    id: 4,
-    name: "Ryoshu - Seven Association",
-    type: "ID",
-    rarity: "00",
-    typing: "Slash",
-    sinner: "Ryoshu",
-    specialty: "Bleed",
-  },
-  {
-    id: 5,
-    name: "Meursault - R Corp",
-    type: "ID",
-    rarity: "000",
-    typing: "Blunt",
-    sinner: "Meursault",
-    specialty: "Tremor",
-  },
-  {
-    id: 6,
-    name: "Hong Lu - Liu Association",
-    type: "ID",
-    rarity: "00",
-    typing: "Pierce",
-    sinner: "Hong Lu",
-    specialty: "Sinking",
-  },
-  {
-    id: 7,
-    name: "Heathcliff - LCB",
-    type: "ID",
-    rarity: "0",
-    typing: "Blunt",
-    sinner: "Heathcliff",
-    specialty: "Bleed",
-  },
-  {
-    id: 8,
-    name: "Ishmael - LCB",
-    type: "ID",
-    rarity: "0",
-    typing: "Slash",
-    sinner: "Ishmael",
-    specialty: "Burn",
-  },
-  {
-    id: 9,
-    name: "Rodion - LCB",
-    type: "ID",
-    rarity: "0",
-    typing: "Pierce",
-    sinner: "Rodion",
-    specialty: "Sinking",
-  },
-  {
-    id: 10,
-    name: "Sinclair - LCB",
-    type: "ID",
-    rarity: "0",
-    typing: "Slash",
-    sinner: "Sinclair",
-    specialty: "Tremor",
-  },
-  {
-    id: 11,
-    name: "Outis - Molar Office Fixer",
-    type: "ID",
-    rarity: "000",
-    typing: "Blunt",
-    sinner: "Outis",
-    specialty: "Tremor",
-  },
-  {
-    id: 12,
-    name: "Gregor - LCB",
-    type: "ID",
-    rarity: "0",
-    typing: "Pierce",
-    sinner: "Gregor",
-    specialty: "Bleed",
-  },
-];
-
-const egos = [
-  {
-    id: 13,
-    name: "4th Match Flame",
-    type: "EGO",
-    rarity: "000",
-    typing: "Slash",
-    sinner: "Yi Sang",
-    specialty: "Tremor",
-  },
-  {
-    id: 14,
-    name: "Telepole",
-    type: "EGO",
-    rarity: "00",
-    typing: "Pierce",
-    sinner: "Faust",
-    specialty: "Sinking",
-  },
-  {
-    id: 15,
-    name: "Legerdemain",
-    type: "EGO",
-    rarity: "000",
-    typing: "Blunt",
-    sinner: "Don Quixote",
-    specialty: "Charge",
-  },
-  {
-    id: 16,
-    name: "Red Eyes",
-    type: "EGO",
-    rarity: "00",
-    typing: "Slash",
-    sinner: "Ryoshu",
-    specialty: "Bleed",
-  },
-  {
-    id: 17,
-    name: "Pursuance",
-    type: "EGO",
-    rarity: "000",
-    typing: "Blunt",
-    sinner: "Meursault",
-    specialty: "Tremor",
-  },
-  {
-    id: 18,
-    name: "Land of Illusion",
-    type: "EGO",
-    rarity: "00",
-    typing: "Pierce",
-    sinner: "Hong Lu",
-    specialty: "Sinking",
-  },
-];
-
-const allItems = [...identities, ...egos];
+// Combined item type for display
+interface DisplayItem {
+  id: number;
+  name: string;
+  type: "ID" | "EGO";
+  rarity: string;
+  typing: string;
+  sinner: string;
+  specialty: string;
+  imagePath?: string;
+}
 
 const typings = ["Slash", "Pierce", "Blunt"];
 const rarities = ["0", "00", "000"];
@@ -209,6 +51,84 @@ export default function SearchPage() {
   const [selectedSinner, setSelectedSinner] = useState("All");
   const [selectedSpecialty, setSelectedSpecialty] = useState("All");
 
+  // State for database data
+  const [allItems, setAllItems] = useState<DisplayItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  // Fetch data from database
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+
+        // Fetch identities and EGOs from API routes
+        const [identitiesResponse, egosResponse] = await Promise.all([
+          identityApi.getAll(),
+          egoApi.getAll(),
+        ]);
+
+        const items: DisplayItem[] = [];
+
+        // Process identities
+        if (identitiesResponse.success) {
+          const identityItems: DisplayItem[] =
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            (identitiesResponse.data as any[])
+              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+              .map((identity: any) => ({
+                id: identity.id as number,
+                name: identity.name as string,
+                type: "ID" as const,
+                rarity: (identity.rarity as number).toString(),
+                typing: (identity.typing as string) || "Slash", // Default typing
+                sinner: (identity.sinnerName as string) || "Unknown",
+                specialty: (identity.specialty as string) || "None",
+                imagePath: identity.imagePath as string,
+              }));
+          items.push(...identityItems);
+        }
+
+        // Process EGOs
+        if (egosResponse.success) {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const egoItems: DisplayItem[] = (egosResponse.data as any[]).map(
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            (ego: any) => ({
+              id: ego.id as number,
+              name: ego.name as string,
+              type: "EGO" as const,
+              rarity: (ego.rarity as string) || "00", // Default rarity
+              typing: (ego.typing as string) || "Slash",
+              sinner: (ego.sinnerName as string) || "Unknown",
+              specialty: (ego.specialty as string) || "None",
+              imagePath: ego.imagePath as string,
+            })
+          );
+          items.push(...egoItems);
+        }
+
+        setAllItems(items);
+
+        // Check for errors
+        const errors = [identitiesResponse, egosResponse]
+          .filter((response) => !response.success)
+          .map((response) => response.error);
+
+        if (errors.length > 0) {
+          setError(errors.join(", "));
+        }
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to fetch data");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
   const filteredItems = useMemo(() => {
     return allItems.filter((item) => {
       const matchesSearch =
@@ -234,6 +154,7 @@ export default function SearchPage() {
       );
     });
   }, [
+    allItems,
     searchTerm,
     selectedType,
     selectedRarity,
@@ -250,6 +171,44 @@ export default function SearchPage() {
     setSelectedSinner("All");
     setSelectedSpecialty("All");
   };
+
+  // Loading state
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-100">
+        <div className="max-w-7xl mx-auto p-4">
+          <div className="limbus-card p-6">
+            <h1 className="text-3xl font-bold text-nero mb-2">ID/EGO Search</h1>
+            <div className="animate-pulse space-y-4">
+              <div className="h-4 bg-gray-300 rounded w-3/4"></div>
+              <div className="h-4 bg-gray-300 rounded w-1/2"></div>
+              <div className="h-4 bg-gray-300 rounded w-2/3"></div>
+            </div>
+            <p className="text-gray-400 mt-4">Loading data from database...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Error state
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gray-100">
+        <div className="max-w-7xl mx-auto p-4">
+          <div className="limbus-card p-6">
+            <h1 className="text-3xl font-bold text-nero mb-2">ID/EGO Search</h1>
+            <div className="text-red-500 mb-4">
+              <strong>Error loading data:</strong> {error}
+            </div>
+            <div className="text-sm text-gray-400">
+              <p>Make sure your database is running and accessible.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-100">

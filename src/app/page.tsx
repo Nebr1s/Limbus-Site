@@ -49,7 +49,7 @@ export default function Home() {
               <div className="text-4xl mb-4">👥</div>
               <h3 className="text-xl font-bold text-ripe-lemon mb-4">Team Builder</h3>
               <p className="text-gray-300 mb-6">
-                Create and manage your character teams with an interface inspired by the game's team selection screen.
+                Create and manage your character teams with an interface inspired by the game&apos;s team selection screen.
               </p>
               <Link href="/teams" className="limbus-button">
                 Build Teams
