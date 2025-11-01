@@ -84,9 +84,12 @@ export const remoteIdentityApi = {
           i.slash,
           i.pierce,
           i.blunt,
-          i.identity_image_url as imagePath
+          i.identity_image_url as imagePath,
+          COALESCE(sk.skill_type, 'Slash') as typing,
+          COALESCE(sk.skill_affinity, 'None') as specialty
         FROM identity i
         JOIN sinners s ON i.sinner_id = s.sinner_id
+        LEFT JOIN skill sk ON i.identity_id = sk.identity_id AND sk.skill_num = 1
         WHERE 1=1
       `;
       const params: any[] = [];
@@ -137,9 +140,12 @@ export const remoteIdentityApi = {
           i.slash,
           i.pierce,
           i.blunt,
-          i.identity_image_url as imagePath
+          i.identity_image_url as imagePath,
+          COALESCE(sk.skill_type, 'Slash') as typing,
+          COALESCE(sk.skill_affinity, 'None') as specialty
         FROM identity i
         JOIN sinners s ON i.sinner_id = s.sinner_id
+        LEFT JOIN skill sk ON i.identity_id = sk.identity_id AND sk.skill_num = 1
         WHERE i.identity_id = ?
       `, [id]);
       
@@ -160,6 +166,41 @@ export const remoteIdentityApi = {
         data: null as any,
         success: false,
         error: error instanceof Error ? error.message : 'Failed to retrieve identity',
+      };
+    }
+  },
+
+  getSkills: async (id: number): Promise<ApiResponse<any[]>> => {
+    try {
+      const skills = await queryDatabase<any>(`
+        SELECT 
+          s.skill_id as id,
+          s.skill_name as name,
+          s.skill_type as typing,
+          s.skill_affinity as specialty,
+          s.skill_description as description,
+          s.skill_num as skillNum,
+          s.sp_cost as spCost,
+          s.base_power as basePower,
+          s.coin_power as coinPower,
+          s.coins as coinCount,
+          s.atkwgt as weight,
+          s.skill_image_url as imagePath
+        FROM skill s
+        WHERE s.identity_id = ?
+        ORDER BY s.skill_num, s.skill_subnum
+      `, [id]);
+      
+      return {
+        data: skills,
+        success: true,
+        message: 'Skills retrieved successfully',
+      };
+    } catch (error) {
+      return {
+        data: [],
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to retrieve skills',
       };
     }
   },
@@ -186,7 +227,8 @@ export const remoteEgoApi = {
           e.skill_description as description,
           e.skill_image_url as imagePath,
           e.ego_corrosion as corrosion,
-          e.negative
+          e.negative,
+          '00' as rarity
         FROM egoskill e
         JOIN sinners s ON e.sinner_id = s.sinner_id
         WHERE 1=1
@@ -238,7 +280,8 @@ export const remoteEgoApi = {
           e.skill_description as description,
           e.skill_image_url as imagePath,
           e.ego_corrosion as corrosion,
-          e.negative
+          e.negative,
+          '00' as rarity
         FROM egoskill e
         JOIN sinners s ON e.sinner_id = s.sinner_id
         WHERE e.egoskill_id = ?

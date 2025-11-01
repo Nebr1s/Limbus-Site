@@ -54,6 +54,10 @@ export const identityApi = {
   getById: async (id: number): Promise<ApiResponse<any>> => {
     return apiRequest<any>(`/api/identities/${id}`);
   },
+
+  getSkills: async (id: number): Promise<ApiResponse<any[]>> => {
+    return apiRequest<any[]>(`/api/identities/${id}/skills`);
+  },
 };
 
 // EGOs API

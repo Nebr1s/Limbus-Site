@@ -1,6 +1,6 @@
 "use client";
 
-import TremorTooltip from "@/components/TremorTooltip";
+import { TooltipRegistry, detectTooltipType, extractStacks } from "@/components/tooltips";
 import { egoApi, identityApi } from "@/lib/api/client";
 import Image from "next/image";
 import { useParams } from "next/navigation";
@@ -419,14 +419,29 @@ export default function CharacterPage() {
         setError(null);
 
         // Try to fetch as identity first, then as EGO
-        const [identityResponse, egoResponse] = await Promise.all([
+        const [identityResponse, egoResponse, skillsResponse] = await Promise.all([
           identityApi.getById(characterId),
           egoApi.getById(characterId),
+          identityApi.getSkills(characterId),
         ]);
 
         if (identityResponse.success) {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const identity = identityResponse.data as any;
+          
+          // Process skills data
+          const skills = skillsResponse.success ? (skillsResponse.data as any[]).map(skill => ({
+            name: skill.name,
+            basePower: skill.basePower,
+            coinPower: skill.coinPower,
+            weight: skill.weight,
+            typing: skill.typing,
+            power: skill.basePower + skill.coinPower,
+            coinCount: skill.coinCount,
+            effects: skill.description ? [skill.description] : [],
+            icon: getSkillIcon(skill.typing),
+          })) : [];
+
           setCharacter({
             id: identity.id,
             name: identity.sinnerName || "Unknown",
@@ -441,12 +456,12 @@ export default function CharacterPage() {
             speed: `${identity.speedMin || 4}-${identity.speedMax || 7}`,
             defense: identity.defense || 0,
             resistances: {
-              slash: "Normal [x1]",
-              blunt: "Normal [x1]",
-              pierce: "Normal [x1]",
+              slash: getResistanceText(identity.slash),
+              blunt: getResistanceText(identity.blunt),
+              pierce: getResistanceText(identity.pierce),
             },
             art: "🎭",
-            skills: [], // Will need to fetch skills separately
+            skills: skills,
             passives: [], // Will need to fetch passives separately
             egos: [], // Will need to fetch EGOs separately
             imagePath: identity.imagePath,
@@ -1347,13 +1362,98 @@ function getResourceIcon(resource: string): string {
   return icons[resource] || "❓";
 }
 
-// Helper function to render effect text with Tremor tooltips
+// Helper function to get skill icons based on typing
+function getSkillIcon(typing: string): string {
+  const icons: { [key: string]: string } = {
+    Slash: "⚔️",
+    Pierce: "🗡️",
+    Blunt: "🔨",
+    Evade: "🛡️",
+    Defense: "🛡️",
+  };
+  return icons[typing] || "⚔️";
+}
+
+// Helper function to convert resistance values to text
+function getResistanceText(value: number): string {
+  if (value >= 2) return "Fatal [x2]";
+  if (value === 1) return "Normal [x1]";
+  if (value === 0) return "Ineff. [x0.5]";
+  return "Normal [x1]";
+}
+
+// Helper function to render effect text with appropriate tooltips
 function renderEffectText(effect: string) {
-  const parts = effect.split(/(Tremor)/g);
-  return parts.map((part: any, index: number) => {
-    if (part === "Tremor") {
-      return <TremorTooltip key={index}>Tremor</TremorTooltip>;
-    }
-    return part;
+  // Define patterns for different effect types
+  const patterns = [
+    { regex: /(Tremor)/g, type: "tremor" as const },
+    { regex: /(Sinking)/g, type: "sinking" as const },
+    { regex: /(Bleed)/g, type: "bleed" as const },
+    { regex: /(Burn)/g, type: "burn" as const },
+    { regex: /(Attack Up|Offense Level)/g, type: "attack-up" as const },
+    { regex: /(Defense Down|Defense Level)/g, type: "defense-down" as const },
+  ];
+  
+  // Check if the entire effect matches a single tooltip type
+  const fullTooltipType = detectTooltipType(effect);
+  if (fullTooltipType) {
+    const stacks = extractStacks(effect);
+    return (
+      <TooltipRegistry type={fullTooltipType} stacks={stacks}>
+        {effect}
+      </TooltipRegistry>
+    );
+  }
+  
+  // Split the effect by patterns and apply tooltips to individual terms
+  let parts: (string | JSX.Element)[] = [effect];
+  
+  patterns.forEach(({ regex, type }) => {
+    const newParts: (string | JSX.Element)[] = [];
+    
+    parts.forEach((part, index) => {
+      if (typeof part === "string") {
+        const matches = Array.from(part.matchAll(regex));
+        if (matches.length > 0) {
+          let lastIndex = 0;
+          matches.forEach((match) => {
+            if (match.index !== undefined) {
+              // Add text before the match
+              if (match.index > lastIndex) {
+                newParts.push(part.slice(lastIndex, match.index));
+              }
+              
+              // Add the tooltip for the match
+              const stacks = extractStacks(match[0]);
+              newParts.push(
+                <TooltipRegistry key={`${type}-${index}-${match.index}`} type={type} stacks={stacks}>
+                  {match[0]}
+                </TooltipRegistry>
+              );
+              
+              lastIndex = match.index + match[0].length;
+            }
+          });
+          
+          // Add remaining text after the last match
+          if (lastIndex < part.length) {
+            newParts.push(part.slice(lastIndex));
+          }
+        } else {
+          newParts.push(part);
+        }
+      } else {
+        newParts.push(part);
+      }
+    });
+    
+    parts = newParts;
   });
+  
+  // If no tooltips were applied, return the original effect
+  if (parts.length === 1 && typeof parts[0] === "string") {
+    return effect;
+  }
+  
+  return <>{parts}</>;
 }
