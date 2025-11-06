@@ -33,8 +33,6 @@ CREATE TABLE `Identity` (
   `TypeID` INT UNSIGNED NOT NULL,
   `Rarity` TINYINT UNSIGNED NOT NULL,
   `IdentityName` VARCHAR(120) NOT NULL,
-  `Identity_Image1` VARCHAR(2048) NOT NULL,
-  `Identity_Image2` VARCHAR(2048) NULL, -- Base IDs have one image
   `Blunt`  DECIMAL(2,1) NOT NULL,
   `Slash`  DECIMAL(2,1) NOT NULL,
   `Pierce` DECIMAL(2,1) NOT NULL,
@@ -238,25 +236,22 @@ SET @sinner_id = LAST_INSERT_ID();
 
 -- 2) ID_Type
 INSERT INTO `ID_Type` (`TypeName`)
-VALUES ('');
+VALUES ('LCB'), ('Sinking');
 SET @type_id = LAST_INSERT_ID();
 
 -- 3) Identity (uses @sinner_id, @type_id)
 INSERT INTO `Identity` (
   `SinnerID`, `TypeID`, `Rarity`, `IdentityName`,
-  `Identity_Image1`, `Identity_Image2`,
   `Blunt`, `Slash`, `Pierce`,
   `Speed_Min`, `Speed_Max`
 ) VALUES (
   @sinner_id, @type_id, RARITY_1_TO_3,
-  'IDENTITY_NAME_HERE',
-  'https://example.com/image1.png',
-  NULL,               -- or 'https://example.com/image2.png'
-  BLUNT_#.#,          -- e.g. 1.0
-  SLASH_#.#,          -- e.g. 0.5
-  PIERCE_#.#,         -- e.g. 1.5
-  SPEED_MIN_INT,      -- e.g. 3
-  SPEED_MAX_INT       -- e.g. 7
+  'LCB Sinner',
+  1,          -- e.g. 1.0
+  2,          -- e.g. 0.5
+  0.5,         -- e.g. 1.5
+  4,      -- e.g. 3
+  8       -- e.g. 7
 );
 SET @identity_id = LAST_INSERT_ID();
 
@@ -267,9 +262,9 @@ INSERT INTO `Skill` (
   `DamType`, `SinAffinity`, `AtkWeight`,
   `MinDam`, `MaxDam`, `Power`, `MaxPower`
 ) VALUES (
-  @identity_id, 'SKILL_NAME_HERE', 1, 0,
-  'Blunt', 'Wrath', 1,
-  10.0, 20.0, 3, 8
+  @identity_id, 'Deflect', 1, 0,
+  'Slash', 'Gloom', 1,
+  11.3, 14.5, 11, 11
 );
 SET @skill1_id = LAST_INSERT_ID();
 
@@ -278,9 +273,9 @@ INSERT INTO `Skill` (
   `DamType`, `SinAffinity`, `AtkWeight`,
   `MinDam`, `MaxDam`, `Power`, `MaxPower`
 ) VALUES (
-  @identity_id, 'ANOTHER_SKILL', 2, 0,
-  'Slash', 'Lust', 1,
-  7.0, 18.0, 2, 7
+  @identity_id, 'End-stop Stab', 2, 0,
+  'Pierce', 'Envy', 1,
+  20.6, 24.7, 12, 12
 );
 SET @skill2_id = LAST_INSERT_ID();
 
@@ -289,36 +284,433 @@ INSERT INTO `Skill` (
   `DamType`, `SinAffinity`, `AtkWeight`,
   `MinDam`, `MaxDam`, `Power`, `MaxPower`
 ) VALUES (
-  @identity_id, 'THIRD_SKILL', 3, 0,
-  'Pierce', 'Gluttony', 1,
-  6.0, 16.0, 2, 6
+  @identity_id, 'Enjamb', 3, 0,
+  'Slash', 'Sloth', 1,
+  30.9, 33.9, 12, 12
 );
 SET @skill3_id = LAST_INSERT_ID();
 
+INSERT INTO `Skill` (
+  `IdentityID`, `SkillName`, `SkillNum`, `SkillSub`,
+  `DamType`, `SinAffinity`, `AtkWeight`,
+  `MinDam`, `MaxDam`, `Power`, `MaxPower`
+) VALUES (
+  @identity_id, 'Guard', 4, 0,
+  'Guard', 'Gloom', 1,
+  0, 0, 10, 10
+);
 -- 5) Coins for each Skill (repeat per coin/skill)
 INSERT INTO `Coins` (`SkillID`, `CoinNum`, `CoinDescription`)
 VALUES
-(@skill1_id, 1, 'COIN_DESC_FOR_SKILL1_COIN1'),
-(@skill1_id, 2, 'COIN_DESC_FOR_SKILL1_COIN2');
+(@skill1_id, 1, '[On Hit] Inflict 2 Sinking');
 
 INSERT INTO `Coins` (`SkillID`, `CoinNum`, `CoinDescription`)
 VALUES
-(@skill2_id, 1, 'COIN_DESC_FOR_SKILL2_COIN1');
+(@skill2_id, 2, 'COIN_DESC_FOR_SKILL2_COIN1');
 
 INSERT INTO `Coins` (`SkillID`, `CoinNum`, `CoinDescription`)
 VALUES
-(@skill3_id, 1, 'COIN_DESC_FOR_SKILL3_COIN1');
+(@skill3_id, 1, '[On Hit] Inflict 2 sinkingSinking'),
+(@skill3_id, 2, '[On Hit] Inflict 1 sinkingSinking'),
+(@skill3_id, 3, '[On Hit] If target’s SP is below 0, inflict 1 fragileFragile next turn.');
 
 -- 6) Status (standalone; create once per unique name)
 INSERT INTO `Status` (`StatusName`, `Infliction`, `Count`)
-VALUES ('STATUS_NAME_HERE', 1, 1);
-
--- 7) Special (standalone; create once per unique name)
-INSERT INTO `Special` (`SpecialName`)
-VALUES ('SPECIAL_NAME_HERE');
+VALUES ('Sinking', 13, 2);
 
 -- 8) Passive (standalone; link later if you add a junction)
 INSERT INTO `Passive` (`PassName`, `PassType`, `Cost`, `PassDescription`)
-VALUES ('PASSIVE_NAME_HERE', 'true', 1, 'Describe the passive here.');
+VALUES ('Information Relay', 'Gloomres', 4, 'Apply 1 Damage up to 2 allies placed after this unit on the Dashboard.'),
+('Information Neutralization', 'Gloomowned', 4, 'At the end of the turn, Heal 10 SP for 1 ally with the least SP if they lost SP.');
+
+COMMIT;
+
+START TRANSACTION;
+
+-- 1) Sinner
+INSERT INTO `Sinner` (`SinnerName`)
+VALUES ('Faust');
+SET @sinner_id = LAST_INSERT_ID();
+
+-- 2) ID_Type
+INSERT INTO `ID_Type` (`TypeName`)
+VALUES ('LCB');
+SET @type_id = LAST_INSERT_ID();
+
+-- 3) Identity (uses @sinner_id, @type_id)
+INSERT INTO `Identity` (
+  `SinnerID`, `TypeID`, `Rarity`, `IdentityName`,
+  `Blunt`, `Slash`, `Pierce`,
+  `Speed_Min`, `Speed_Max`
+) VALUES (
+  @sinner_id, @type_id, RARITY_1_TO_3,
+  'LCB Sinner',
+  1,          -- e.g. 1.0
+  2,          -- e.g. 0.5
+  0.5,         -- e.g. 1.5
+  2,      -- e.g. 3
+  4       -- e.g. 7
+);
+SET @identity_id = LAST_INSERT_ID();
+
+-- 4) Skill(s) for this Identity (at least 3 typically)
+-- Repeat this block per skill (SkillNum 1..n)
+INSERT INTO `Skill` (
+  `IdentityID`, `SkillName`, `SkillNum`, `SkillSub`,
+  `DamType`, `SinAffinity`, `AtkWeight`,
+  `MinDam`, `MaxDam`, `Power`, `MaxPower`
+) VALUES (
+  @identity_id, 'Downward Slash', 1, 0,
+  'Blunt', 'Gloom', 1,
+  10.6, 12, 11, 11
+);
+SET @skill1_id = LAST_INSERT_ID();
+
+INSERT INTO `Skill` (
+  `IdentityID`, `SkillName`, `SkillNum`, `SkillSub`,
+  `DamType`, `SinAffinity`, `AtkWeight`,
+  `MinDam`, `MaxDam`, `Power`, `MaxPower`
+) VALUES (
+  @identity_id, 'Upward Slash', 2, 0,
+  'Blunt', 'sloth', 1,
+  21.6, 23.7, 13, 13
+);
+SET @skill2_id = LAST_INSERT_ID();
+
+INSERT INTO `Skill` (
+  `IdentityID`, `SkillName`, `SkillNum`, `SkillSub`,
+  `DamType`, `SinAffinity`, `AtkWeight`,
+  `MinDam`, `MaxDam`, `Power`, `MaxPower`
+) VALUES (
+  @identity_id, 'Drilling Stab', 3, 0,
+  'Pierce', 'Gluttony', 1,
+  19.8, 21.8, 11, 11
+);
+SET @skill3_id = LAST_INSERT_ID();
+
+INSERT INTO `Skill` (
+  `IdentityID`, `SkillName`, `SkillNum`, `SkillSub`,
+  `DamType`, `SinAffinity`, `AtkWeight`,
+  `MinDam`, `MaxDam`, `Power`, `MaxPower`
+) VALUES (
+  @identity_id, 'Evade', 4, 0,
+  'Dodge', 'Gloom', 1,
+  0, 0, 12, 12
+);
+-- 5) Coins for each Skill (repeat per coin/skill)
+INSERT INTO `Coins` (`SkillID`, `CoinNum`, `CoinDescription`)
+VALUES
+(@skill1_id, 1, '[On Hit] Inflict 1 Paralyze');
+
+INSERT INTO `Coins` (`SkillID`, `CoinNum`, `CoinDescription`)
+VALUES
+(@skill2_id, 2, '[On Hit] Inflict 3 Offense Level Down next turn');
+
+INSERT INTO `Coins` (`SkillID`, `CoinNum`, `CoinDescription`)
+VALUES
+(@skill3_id, 1, '[Heads Hit] Inflict 1 Attack Power Down next turn'),
+(@skill3_id, 2, '[On Hit] Inflict 1 Attack Power Down next turn');
+
+
+-- 8) Passive (standalone; link later if you add a junction)
+INSERT INTO `Passive` (`PassName`, `PassType`, `Cost`, `PassDescription`)
+VALUES ('Analytical Eye', 'Prideres', 2, 'Deal +10% damage to units with negative status effects.'),
+('Keen Observation', 'Prideowned', 3, '1 ally with the highest Max HP inflicts 2 Offense Level Down with attacks at a 25% chance.');
+
+COMMIT;
+
+START TRANSACTION;
+
+-- 1) Sinner
+INSERT INTO `Sinner` (`SinnerName`)
+VALUES ('Don Quixote');
+SET @sinner_id = LAST_INSERT_ID();
+
+-- 2) ID_Type
+INSERT INTO `ID_Type` (`TypeName`)
+VALUES ('LCB'), ('Bleed');
+SET @type_id = LAST_INSERT_ID();
+
+-- 3) Identity (uses @sinner_id, @type_id)
+INSERT INTO `Identity` (
+  `SinnerID`, `TypeID`, `Rarity`, `IdentityName`,
+  `Blunt`, `Slash`, `Pierce`,
+  `Speed_Min`, `Speed_Max`
+) VALUES (
+  @sinner_id, @type_id, 1,
+  'LCB Sinner',
+  2,          -- e.g. 1.0
+  1,          -- e.g. 0.5
+  0.5,         -- e.g. 1.5
+  3,      -- e.g. 3
+  6       -- e.g. 7
+);
+SET @identity_id = LAST_INSERT_ID();
+
+-- 4) Skill(s) for this Identity (at least 3 typically)
+-- Repeat this block per skill (SkillNum 1..n)
+INSERT INTO `Skill` (
+  `IdentityID`, `SkillName`, `SkillNum`, `SkillSub`,
+  `DamType`, `SinAffinity`, `AtkWeight`,
+  `MinDam`, `MaxDam`, `Power`, `MaxPower`
+) VALUES (
+  @identity_id, 'Joust', 1, 0,
+  'Pierce', 'Lust', 1,
+  12.1, 13.4, 11, 11
+);
+SET @skill1_id = LAST_INSERT_ID();
+
+INSERT INTO `Skill` (
+  `IdentityID`, `SkillName`, `SkillNum`, `SkillSub`,
+  `DamType`, `SinAffinity`, `AtkWeight`,
+  `MinDam`, `MaxDam`, `Power`, `MaxPower`
+) VALUES (
+  @identity_id, 'Galloping Tilt', 2, 0,
+  'Pierce', 'Envy', 1,
+  19.7, 23.9, 16, 16
+);
+SET @skill2_id = LAST_INSERT_ID();
+
+INSERT INTO `Skill` (
+  `IdentityID`, `SkillName`, `SkillNum`, `SkillSub`,
+  `DamType`, `SinAffinity`, `AtkWeight`,
+  `MinDam`, `MaxDam`, `Power`, `MaxPower`
+) VALUES (
+  @identity_id, 'For Justice!', 3, 0,
+  'Pierce', 'Gluttony', 1,
+  35.8, 60.7, 12, 18
+);
+SET @skill3_id = LAST_INSERT_ID();
+
+INSERT INTO `Skill` (
+  `IdentityID`, `SkillName`, `SkillNum`, `SkillSub`,
+  `DamType`, `SinAffinity`, `AtkWeight`,
+  `MinDam`, `MaxDam`, `Power`, `MaxPower`
+) VALUES (
+  @identity_id, 'Evade', 4, 0,
+  'Dodge', 'Lust', 1,
+  0, 0, 12, 12
+);
+-- 5) Coins for each Skill (repeat per coin/skill)
+INSERT INTO `Coins` (`SkillID`, `CoinNum`, `CoinDescription`)
+VALUES
+(@skill1_id, 0, '[Clash Win] Gain 2 Haste next turn');
+
+INSERT INTO `Coins` (`SkillID`, `CoinNum`, `CoinDescription`)
+VALUES
+(@skill1_id, 0, '[Clash Win] Gain 2 Attack Power Up next turn'),
+(@skill2_id, 1, '[Heads Hit] Inflict 2 Bleed');
+
+INSERT INTO `Coins` (`SkillID`, `CoinNum`, `CoinDescription`)
+VALUES
+(@skill1_id, 0, 'At 10+ Speed, +2 Coin Power'),
+(@skill3_id, 1, '[Heads Hit] Inflict 1 Bleed'),
+(@skill3_id, 2, '[Heads Hit] Inflict 1 Bleed'),
+(@skill3_id, 3, '[On Hit] Inflict +2 Bleed Count');
+
+-- 6) Status (standalone; create once per unique name)
+INSERT INTO `Status` (`StatusName`, `Infliction`, `Count`)
+VALUES ('Bleed', 6, 2);
+
+-- 8) Passive (standalone; link later if you add a junction)
+INSERT INTO `Passive` (`PassName`, `PassType`, `Cost`, `PassDescription`)
+VALUES ('Righteous Retribution', 'Lustres', 3, 'Skills deal +10% damage in a won clash.'),
+('Support', 'Lustowned', 5, '1 ally with the most SP deals +10% Pierce damage.');
+
+COMMIT;
+
+-- 1) Sinner
+INSERT INTO `Sinner` (`SinnerName`)
+VALUES ('Ryoshu');
+SET @sinner_id = LAST_INSERT_ID();
+
+-- 2) ID_Type
+INSERT INTO `ID_Type` (`TypeName`)
+VALUES ('LCB'), ('Poise');
+SET @type_id = LAST_INSERT_ID();
+
+-- 3) Identity (uses @sinner_id, @type_id)
+INSERT INTO `Identity` (
+  `SinnerID`, `TypeID`, `Rarity`, `IdentityName`,
+  `Blunt`, `Slash`, `Pierce`,
+  `Speed_Min`, `Speed_Max`
+) VALUES (
+  @sinner_id, @type_id, 1,
+  'LCB Sinner',
+  2,          -- e.g. 1.0
+  0.5,          -- e.g. 0.5
+  1,         -- e.g. 1.5
+  3,      -- e.g. 3
+  6       -- e.g. 7
+);
+SET @identity_id = LAST_INSERT_ID();
+
+-- 4) Skill(s) for this Identity (at least 3 typically)
+-- Repeat this block per skill (SkillNum 1..n)
+INSERT INTO `Skill` (
+  `IdentityID`, `SkillName`, `SkillNum`, `SkillSub`,
+  `DamType`, `SinAffinity`, `AtkWeight`,
+  `MinDam`, `MaxDam`, `Power`, `MaxPower`
+) VALUES (
+  @identity_id, 'Paint', 1, 0,
+  'Slash', 'Gluttony', 1,
+  12.2, 17.9, 11, 11
+);
+SET @skill1_id = LAST_INSERT_ID();
+
+INSERT INTO `Skill` (
+  `IdentityID`, `SkillName`, `SkillNum`, `SkillSub`,
+  `DamType`, `SinAffinity`, `AtkWeight`,
+  `MinDam`, `MaxDam`, `Power`, `MaxPower`
+) VALUES (
+  @identity_id, 'Splatter', 2, 0,
+  'Slash', 'Lust', 1,
+  30.2, 46.5, 14, 14
+);
+SET @skill2_id = LAST_INSERT_ID();
+
+INSERT INTO `Skill` (
+  `IdentityID`, `SkillName`, `SkillNum`, `SkillSub`,
+  `DamType`, `SinAffinity`, `AtkWeight`,
+  `MinDam`, `MaxDam`, `Power`, `MaxPower`
+) VALUES (
+  @identity_id, 'Brushstroke', 3, 0,
+  'Slash', 'Pride', 1,
+  44, 57.6, 14, 14
+);
+SET @skill3_id = LAST_INSERT_ID();
+
+INSERT INTO `Skill` (
+  `IdentityID`, `SkillName`, `SkillNum`, `SkillSub`,
+  `DamType`, `SinAffinity`, `AtkWeight`,
+  `MinDam`, `MaxDam`, `Power`, `MaxPower`
+) VALUES (
+  @identity_id, 'Evade', 4, 0,
+  'Dodge', 'Gluttony', 1,
+  0, 0, 12, 12
+);
+-- 5) Coins for each Skill (repeat per coin/skill)
+INSERT INTO `Coins` (`SkillID`, `CoinNum`, `CoinDescription`)
+VALUES
+(@skill1_id, 1, '[On Hit] Gain 2 Poise next turn');
+
+INSERT INTO `Coins` (`SkillID`, `CoinNum`, `CoinDescription`)
+VALUES
+(@skill1_id, 1, 'If target previously took damage this turn, deal +30% damage'),
+(@skill2_id, 2, 'If target previously took damage this turn, deal +30% damage');
+
+INSERT INTO `Coins` (`SkillID`, `CoinNum`, `CoinDescription`)
+VALUES
+(@skill1_id, 0, '[Combat Start] Gain 2 Slash DMG Up'),
+(@skill3_id, 2, '[On Hit] Gain 2 Poise next turn');
+
+-- 6) Status (standalone; create once per unique name)
+INSERT INTO `Status` (`StatusName`, `Infliction`, `Count`)
+VALUES ('Poise', 8, 0);
+
+-- 8) Passive (standalone; link later if you add a junction)
+INSERT INTO `Passive` (`PassName`, `PassType`, `Cost`, `PassDescription`)
+VALUES ('Indiscriminate Art', 'GluttonyRes', 3, 'Deal and take +25% damage.'),
+('Hustle', 'Gluttonyowned', 3, '1 ally with the lowest Max HP deals and takes +20% damage.');
+
+COMMIT;
+
+-- 1) Sinner
+INSERT INTO `Sinner` (`SinnerName`)
+VALUES ('Meursault');
+SET @sinner_id = LAST_INSERT_ID();
+
+-- 2) ID_Type
+INSERT INTO `ID_Type` (`TypeName`)
+VALUES ('LCB'), ('Tremor');
+SET @type_id = LAST_INSERT_ID();
+
+-- 3) Identity (uses @sinner_id, @type_id)
+INSERT INTO `Identity` (
+  `SinnerID`, `TypeID`, `Rarity`, `IdentityName`,
+  `Blunt`, `Slash`, `Pierce`,
+  `Speed_Min`, `Speed_Max`
+) VALUES (
+  @sinner_id, @type_id, 1,
+  'LCB Sinner',
+  0.5,          -- e.g. 1.0
+  2,          -- e.g. 0.5
+  1,         -- e.g. 1.5
+  2,      -- e.g. 3
+  3       -- e.g. 7
+);
+SET @identity_id = LAST_INSERT_ID();
+
+-- 4) Skill(s) for this Identity (at least 3 typically)
+-- Repeat this block per skill (SkillNum 1..n)
+INSERT INTO `Skill` (
+  `IdentityID`, `SkillName`, `SkillNum`, `SkillSub`,
+  `DamType`, `SinAffinity`, `AtkWeight`,
+  `MinDam`, `MaxDam`, `Power`, `MaxPower`
+) VALUES (
+  @identity_id, 'Un Deux', 1, 0,
+  'Blunt', 'Sloth', 1,
+  16.6, 16.6, 11, 11
+);
+SET @skill1_id = LAST_INSERT_ID();
+
+INSERT INTO `Skill` (
+  `IdentityID`, `SkillName`, `SkillNum`, `SkillSub`,
+  `DamType`, `SinAffinity`, `AtkWeight`,
+  `MinDam`, `MaxDam`, `Power`, `MaxPower`
+) VALUES (
+  @identity_id, 'Nailing Fist', 2, 0,
+  'Blunt', 'Pride', 1,
+  13.8, 13.8, 15, 15
+);
+SET @skill2_id = LAST_INSERT_ID();
+
+INSERT INTO `Skill` (
+  `IdentityID`, `SkillName`, `SkillNum`, `SkillSub`,
+  `DamType`, `SinAffinity`, `AtkWeight`,
+  `MinDam`, `MaxDam`, `Power`, `MaxPower`
+) VALUES (
+  @identity_id, 'Brushstroke', 3, 0,
+  'Blunt', 'Gloom', 1,
+  33.2, 33.2, 12, 12
+);
+SET @skill3_id = LAST_INSERT_ID();
+
+INSERT INTO `Skill` (
+  `IdentityID`, `SkillName`, `SkillNum`, `SkillSub`,
+  `DamType`, `SinAffinity`, `AtkWeight`,
+  `MinDam`, `MaxDam`, `Power`, `MaxPower`
+) VALUES (
+  @identity_id, 'Guard', 4, 0,
+  'Guard', 'Sloth', 1,
+  0, 0, 13, 13
+);
+-- 5) Coins for each Skill (repeat per coin/skill)
+INSERT INTO `Coins` (`SkillID`, `CoinNum`, `CoinDescription`)
+VALUES
+(@skill1_id, 1, '[On Hit] Inflict 1 Tremor'),
+(@skill1_id, 2, '[On Hit] Inflict 1 Tremor');
+
+INSERT INTO `Coins` (`SkillID`, `CoinNum`, `CoinDescription`)
+VALUES
+(@skill1_id, 0, '[On Use] Gain 3 Defense Power Up next turn'),
+(@skill2_id, 1, '[On Hit] Trigger Tremor Burst');
+
+INSERT INTO `Coins` (`SkillID`, `CoinNum`, `CoinDescription`)
+VALUES
+(@skill1_id, 0, '[On Use] Gain 3 Protection next turn'),
+(@skill3_id, 1, '[Heads Hit] Inflict 1 Tremor'),
+(@skill3_id, 2, '[Heads Hit] Inflict 1 Tremor'),
+(@skill3_id, 3, '[Heads Hit] Inflict 1 Tremor'),
+(@skill3_id, 4, '[On Hit] Inflict +2 Tremor Count');
+
+-- 6) Status (standalone; create once per unique name)
+INSERT INTO `Status` (`StatusName`, `Infliction`, `Count`)
+VALUES ('Tremor' 9, 2),('Tremor Burst' 0, 2);
+
+-- 8) Passive (standalone; link later if you add a junction)
+INSERT INTO `Passive` (`PassName`, `PassType`, `Cost`, `PassDescription`)
+VALUES ('Staunchness', 'Slothowned', 2, 'At less than 50% HP, gain 1 Protection at the start of the combat phase'),
+('Hustle', 'Slothowned', 3, '1 ally with the highest Max HP takes -10% damage from attack Skills.');
 
 COMMIT;
