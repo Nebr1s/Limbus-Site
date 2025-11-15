@@ -36,7 +36,7 @@ html {
 }
 
 .limbus-button {
-  @apply bg-nero text-ripe-lemon border-2 border-ripe-lemon px-4 py-2 rounded-lg font-semibold transition-all duration-200 hover:bg-ripe-lemon hover:text-nero;
+  @apply bg-nero text-ripe-lemon border-2 border-ripe-lemon px-4 py-2 rounded-lg font-semibold transition-all duration-200 hover:bg-ripe-lemon hover:text-nero inline-flex items-center justify-center;
 }
 
 .limbus-input {

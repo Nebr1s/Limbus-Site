@@ -4,6 +4,8 @@
 import { dbConfig } from '@/lib/database/config';
 import { ApiResponse, EGO, Identity, Sinner, Team } from '@/types/database';
 import mysql from 'mysql2/promise';
+import bcrypt from 'bcryptjs';
+import crypto from 'crypto';
 
 // Create database connection pool
 const pool = mysql.createPool({
@@ -309,24 +311,160 @@ export const remoteEgoApi = {
   },
 };
 
+// Users API
+export const remoteUserApi = {
+  create: async (userData: { username: string; email: string; password: string }): Promise<ApiResponse<any>> => {
+    try {
+      // Check if username or email already exists
+      const [existingUsers] = await pool.execute(
+        'SELECT id FROM users WHERE username = ? OR email = ?',
+        [userData.username, userData.email]
+      );
+      
+      if (Array.isArray(existingUsers) && existingUsers.length > 0) {
+        return {
+          data: null as any,
+          success: false,
+          error: 'Username or email already in use',
+        };
+      }
+
+      // Hash password
+      const passwordHash = await bcrypt.hash(userData.password, 10);
+
+      // Insert user
+      const [result] = await pool.execute(
+        'INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)',
+        [userData.username, userData.email, passwordHash]
+      ) as any[];
+
+      // Get created user (without password)
+      const [users] = await pool.execute(
+        'SELECT id, username, email, is_active, created_at FROM users WHERE id = ?',
+        [result.insertId]
+      ) as any[];
+
+      return {
+        data: users[0],
+        success: true,
+        message: 'User created successfully',
+      };
+    } catch (error) {
+      return {
+        data: null as any,
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to create user',
+      };
+    }
+  },
+
+  login: async (username: string, password: string): Promise<ApiResponse<any>> => {
+    try {
+      // Get user by username
+      const [users] = await pool.execute(
+        'SELECT id, username, email, password_hash, is_active, failed_login_attempts FROM users WHERE username = ?',
+        [username]
+      ) as any[];
+
+      if (users.length === 0) {
+        // Update failed login attempt
+        return {
+          data: null as any,
+          success: false,
+          error: 'Invalid username or password',
+        };
+      }
+
+      const user = users[0];
+
+      // Check if account is active
+      if (!user.is_active) {
+        return {
+          data: null as any,
+          success: false,
+          error: 'Account is inactive',
+        };
+      }
+
+      // Verify password
+      const isValidPassword = await bcrypt.compare(password, user.password_hash);
+      
+      if (!isValidPassword) {
+        // Update failed login attempts
+        await pool.execute(
+          'UPDATE users SET failed_login_attempts = failed_login_attempts + 1, last_failed_login_at = NOW() WHERE id = ?',
+          [user.id]
+        );
+        return {
+          data: null as any,
+          success: false,
+          error: 'Invalid username or password',
+        };
+      }
+
+      // Reset failed login attempts and update last login
+      await pool.execute(
+        'UPDATE users SET failed_login_attempts = 0, last_login_at = NOW() WHERE id = ?',
+        [user.id]
+      );
+
+      // Generate session token
+      const sessionToken = crypto.randomBytes(32).toString('hex');
+
+      // Store session (in a real app, you'd use Redis or a sessions table)
+      // For now, we'll just return the token and store it in a cookie
+
+      return {
+        data: {
+          user: {
+            id: user.id,
+            username: user.username,
+            email: user.email,
+          },
+          sessionToken,
+        },
+        success: true,
+        message: 'Login successful',
+      };
+    } catch (error) {
+      return {
+        data: null as any,
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to login',
+      };
+    }
+  },
+
+  getCurrentUser: async (sessionToken: string): Promise<ApiResponse<any>> => {
+    // In a real app, you'd validate the session token from a sessions table
+    // For now, we'll use a simple approach - decode user from token or use a sessions table
+    // For simplicity, we'll just return an error and require re-login
+    // In production, implement proper session management
+    return {
+      data: null as any,
+      success: false,
+      error: 'Session validation not implemented',
+    };
+  },
+};
+
 // Teams API
 export const remoteTeamApi = {
   getAll: async (filters?: any): Promise<ApiResponse<Team[]>> => {
     try {
       let sql = 'SELECT * FROM teams WHERE 1=1';
       const params: any[] = [];
-      let paramCount = 0;
 
-      if (filters?.isPublic !== undefined) {
-        sql += ` AND is_public = $${++paramCount}`;
-        params.push(filters.isPublic);
+      if (filters?.visibility) {
+        sql += ' AND visibility = ?';
+        params.push(filters.visibility);
       }
       if (filters?.userId) {
-        sql += ` AND user_id = $${++paramCount}`;
+        sql += ' AND user_id = ?';
         params.push(filters.userId);
       }
       if (filters?.search) {
-        sql += ` AND (name ILIKE $${++paramCount} OR description ILIKE $${++paramCount})`;
+        sql += ' AND (name LIKE ? OR description LIKE ?)';
         params.push(`%${filters.search}%`, `%${filters.search}%`);
       }
 
@@ -349,7 +487,7 @@ export const remoteTeamApi = {
 
   getById: async (id: number): Promise<ApiResponse<Team>> => {
     try {
-      const teams = await queryDatabase<Team>('SELECT * FROM teams WHERE id = $1', [id]);
+      const teams = await queryDatabase<Team>('SELECT * FROM teams WHERE id = ?', [id]);
       if (teams.length === 0) {
         return {
           data: null as any,
@@ -367,6 +505,178 @@ export const remoteTeamApi = {
         data: null as any,
         success: false,
         error: error instanceof Error ? error.message : 'Failed to retrieve team',
+      };
+    }
+  },
+
+  create: async (teamData: any): Promise<ApiResponse<Team>> => {
+    try {
+      const {
+        user_id,
+        name,
+        description,
+        visibility = 'private',
+        yisang_id,
+        faust_id,
+        don_id,
+        ryoshu_id,
+        meursault_id,
+        hong_lu_id,
+        heathcliff_id,
+        ishmael_id,
+        rodion_id,
+        sinclair_id,
+        outis_id,
+        gregor_id,
+      } = teamData;
+
+      const [result] = await pool.execute(
+        `INSERT INTO teams (
+          user_id, name, description, visibility,
+          yisang_id, faust_id, don_id, ryoshu_id, meursault_id,
+          hong_lu_id, heathcliff_id, ishmael_id, rodion_id,
+          sinclair_id, outis_id, gregor_id
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          user_id,
+          name,
+          description || null,
+          visibility,
+          yisang_id || null,
+          faust_id || null,
+          don_id || null,
+          ryoshu_id || null,
+          meursault_id || null,
+          hong_lu_id || null,
+          heathcliff_id || null,
+          ishmael_id || null,
+          rodion_id || null,
+          sinclair_id || null,
+          outis_id || null,
+          gregor_id || null,
+        ]
+      ) as any[];
+
+      const [teams] = await pool.execute('SELECT * FROM teams WHERE id = ?', [result.insertId]) as any[];
+
+      return {
+        data: teams[0],
+        success: true,
+        message: 'Team created successfully',
+      };
+    } catch (error) {
+      return {
+        data: null as any,
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to create team',
+      };
+    }
+  },
+
+  update: async (id: number, teamData: any): Promise<ApiResponse<Team>> => {
+    try {
+      const {
+        name,
+        description,
+        visibility,
+        yisang_id,
+        faust_id,
+        don_id,
+        ryoshu_id,
+        meursault_id,
+        hong_lu_id,
+        heathcliff_id,
+        ishmael_id,
+        rodion_id,
+        sinclair_id,
+        outis_id,
+        gregor_id,
+      } = teamData;
+
+      await pool.execute(
+        `UPDATE teams SET
+          name = ?,
+          description = ?,
+          visibility = ?,
+          yisang_id = ?,
+          faust_id = ?,
+          don_id = ?,
+          ryoshu_id = ?,
+          meursault_id = ?,
+          hong_lu_id = ?,
+          heathcliff_id = ?,
+          ishmael_id = ?,
+          rodion_id = ?,
+          sinclair_id = ?,
+          outis_id = ?,
+          gregor_id = ?
+        WHERE id = ?`,
+        [
+          name,
+          description || null,
+          visibility || 'private',
+          yisang_id || null,
+          faust_id || null,
+          don_id || null,
+          ryoshu_id || null,
+          meursault_id || null,
+          hong_lu_id || null,
+          heathcliff_id || null,
+          ishmael_id || null,
+          rodion_id || null,
+          sinclair_id || null,
+          outis_id || null,
+          gregor_id || null,
+          id,
+        ]
+      );
+
+      const [teams] = await pool.execute('SELECT * FROM teams WHERE id = ?', [id]) as any[];
+
+      if (teams.length === 0) {
+        return {
+          data: null as any,
+          success: false,
+          error: 'Team not found',
+        };
+      }
+
+      return {
+        data: teams[0],
+        success: true,
+        message: 'Team updated successfully',
+      };
+    } catch (error) {
+      return {
+        data: null as any,
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to update team',
+      };
+    }
+  },
+
+  delete: async (id: number, userId: number): Promise<ApiResponse<void>> => {
+    try {
+      const [result] = await pool.execute('DELETE FROM teams WHERE id = ? AND user_id = ?', [id, userId]) as any[];
+
+      if (result.affectedRows === 0) {
+        return {
+          data: null as any,
+          success: false,
+          error: 'Team not found or not owned by user',
+        };
+      }
+
+      return {
+        data: null as any,
+        success: true,
+        message: 'Team deleted successfully',
+      };
+    } catch (error) {
+      return {
+        data: null as any,
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to delete team',
       };
     }
   },
