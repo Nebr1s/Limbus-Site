@@ -682,6 +682,233 @@ export const remoteTeamApi = {
   },
 };
 
+// User Likes API
+export const remoteLikesApi = {
+  getAll: async (filters?: any): Promise<ApiResponse<any[]>> => {
+    try {
+      let sql = 'SELECT * FROM user_likes WHERE 1=1';
+      const params: any[] = [];
+
+      if (filters?.userId) {
+        sql += ' AND user_id = ?';
+        params.push(filters.userId);
+      }
+      if (filters?.identity_id) {
+        sql += ' AND identity_id = ?';
+        params.push(filters.identity_id);
+      }
+      if (filters?.egoskill_id) {
+        sql += ' AND egoskill_id = ?';
+        params.push(filters.egoskill_id);
+      }
+
+      sql += ' ORDER BY created_at DESC';
+
+      const likes = await queryDatabase<any>(sql, params);
+      return {
+        data: likes,
+        success: true,
+        message: 'Likes retrieved successfully',
+      };
+    } catch (error) {
+      return {
+        data: [],
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to retrieve likes',
+      };
+    }
+  },
+
+  create: async (likeData: any): Promise<ApiResponse<any>> => {
+    try {
+      const { user_id, identity_id, egoskill_id } = likeData;
+
+      // Check if already liked
+      const existing = await queryDatabase<any>(
+        'SELECT * FROM user_likes WHERE user_id = ? AND ((identity_id = ? AND identity_id IS NOT NULL) OR (egoskill_id = ? AND egoskill_id IS NOT NULL))',
+        [user_id, identity_id || null, egoskill_id || null]
+      );
+
+      if (existing.length > 0) {
+        return {
+          data: existing[0],
+          success: true,
+          message: 'Already liked',
+        };
+      }
+
+      const [result] = await pool.execute(
+        'INSERT INTO user_likes (user_id, identity_id, egoskill_id) VALUES (?, ?, ?)',
+        [user_id, identity_id || null, egoskill_id || null]
+      ) as any[];
+
+      const [likes] = await pool.execute('SELECT * FROM user_likes WHERE id = ?', [result.insertId]) as any[];
+
+      return {
+        data: likes[0],
+        success: true,
+        message: 'Like created successfully',
+      };
+    } catch (error) {
+      return {
+        data: null as any,
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to create like',
+      };
+    }
+  },
+
+  delete: async (likeData: any): Promise<ApiResponse<void>> => {
+    try {
+      const { user_id, identity_id, egoskill_id } = likeData;
+
+      const [result] = await pool.execute(
+        'DELETE FROM user_likes WHERE user_id = ? AND ((identity_id = ? AND identity_id IS NOT NULL) OR (egoskill_id = ? AND egoskill_id IS NOT NULL))',
+        [user_id, identity_id || null, egoskill_id || null]
+      ) as any[];
+
+      if (result.affectedRows === 0) {
+        return {
+          data: null as any,
+          success: false,
+          error: 'Like not found',
+        };
+      }
+
+      return {
+        data: null as any,
+        success: true,
+        message: 'Like deleted successfully',
+      };
+    } catch (error) {
+      return {
+        data: null as any,
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to delete like',
+      };
+    }
+  },
+};
+
+// User Collection API
+export const remoteCollectionApi = {
+  getAll: async (filters?: any): Promise<ApiResponse<any[]>> => {
+    try {
+      let sql = 'SELECT * FROM user_collection WHERE 1=1';
+      const params: any[] = [];
+
+      if (filters?.userId) {
+        sql += ' AND user_id = ?';
+        params.push(filters.userId);
+      }
+      if (filters?.identity_id) {
+        sql += ' AND identity_id = ?';
+        params.push(filters.identity_id);
+      }
+      if (filters?.egoskill_id) {
+        sql += ' AND egoskill_id = ?';
+        params.push(filters.egoskill_id);
+      }
+
+      sql += ' ORDER BY updated_at DESC';
+
+      const collection = await queryDatabase<any>(sql, params);
+      return {
+        data: collection,
+        success: true,
+        message: 'Collection retrieved successfully',
+      };
+    } catch (error) {
+      return {
+        data: [],
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to retrieve collection',
+      };
+    }
+  },
+
+  create: async (collectionData: any): Promise<ApiResponse<any>> => {
+    try {
+      const { user_id, identity_id, egoskill_id, owned = true } = collectionData;
+
+      // Check if already exists
+      const existing = await queryDatabase<any>(
+        'SELECT * FROM user_collection WHERE user_id = ? AND ((identity_id = ? AND identity_id IS NOT NULL) OR (egoskill_id = ? AND egoskill_id IS NOT NULL))',
+        [user_id, identity_id || null, egoskill_id || null]
+      );
+
+      if (existing.length > 0) {
+        // Update existing
+        await pool.execute(
+          'UPDATE user_collection SET owned = ?, updated_at = NOW() WHERE id = ?',
+          [owned, existing[0].id]
+        );
+        const [updated] = await pool.execute('SELECT * FROM user_collection WHERE id = ?', [existing[0].id]) as any[];
+        return {
+          data: updated[0],
+          success: true,
+          message: 'Collection updated successfully',
+        };
+      }
+
+      const [result] = await pool.execute(
+        'INSERT INTO user_collection (user_id, identity_id, egoskill_id, owned) VALUES (?, ?, ?, ?)',
+        [user_id, identity_id || null, egoskill_id || null, owned]
+      ) as any[];
+
+      const [collection] = await pool.execute('SELECT * FROM user_collection WHERE id = ?', [result.insertId]) as any[];
+
+      return {
+        data: collection[0],
+        success: true,
+        message: 'Collection created successfully',
+      };
+    } catch (error) {
+      return {
+        data: null as any,
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to create collection',
+      };
+    }
+  },
+
+  update: async (collectionData: any): Promise<ApiResponse<any>> => {
+    try {
+      const { user_id, identity_id, egoskill_id, owned } = collectionData;
+
+      const [result] = await pool.execute(
+        'UPDATE user_collection SET owned = ?, updated_at = NOW() WHERE user_id = ? AND ((identity_id = ? AND identity_id IS NOT NULL) OR (egoskill_id = ? AND egoskill_id IS NOT NULL))',
+        [owned, user_id, identity_id || null, egoskill_id || null]
+      ) as any[];
+
+      if (result.affectedRows === 0) {
+        return {
+          data: null as any,
+          success: false,
+          error: 'Collection item not found',
+        };
+      }
+
+      const [collection] = await queryDatabase<any>(
+        'SELECT * FROM user_collection WHERE user_id = ? AND ((identity_id = ? AND identity_id IS NOT NULL) OR (egoskill_id = ? AND egoskill_id IS NOT NULL))',
+        [user_id, identity_id || null, egoskill_id || null]
+      );
+
+      return {
+        data: collection[0],
+        success: true,
+        message: 'Collection updated successfully',
+      };
+    } catch (error) {
+      return {
+        data: null as any,
+        success: false,
+        error: error instanceof Error ? error.message : 'Failed to update collection',
+      };
+    }
+  },
+};
+
 // Health check
 export const checkRemoteDatabaseHealth = async (): Promise<boolean> => {
   try {

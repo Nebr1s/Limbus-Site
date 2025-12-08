@@ -2,17 +2,49 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function Navbar() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [user, setUser] = useState<any>(null);
 
-  const navItems = [
+  // Check authentication
+  useEffect(() => {
+    const checkAuth = () => {
+      try {
+        const storedUser = localStorage.getItem("user");
+        if (storedUser) {
+          const userData = JSON.parse(storedUser);
+          setUser(userData);
+        } else {
+          setUser(null);
+        }
+      } catch (error) {
+        console.error("Failed to load user:", error);
+        setUser(null);
+      }
+    };
+
+    checkAuth();
+    // Check on pathname changes (when navigating between pages)
+    // Also listen for storage changes (when user logs in/out in another tab)
+    window.addEventListener('storage', checkAuth);
+    return () => window.removeEventListener('storage', checkAuth);
+  }, [pathname]); // Re-check when pathname changes
+
+  const publicNavItems = [
     { href: '/', label: 'Home', icon: '🏠' },
     { href: '/teams', label: 'Teams', icon: '👥' },
     { href: '/search', label: 'ID/EGO Search', icon: '🔍' },
   ];
+
+  const privateNavItems = [
+    { href: '/liked', label: 'Liked', icon: '❤️' },
+    { href: '/collection', label: 'Collection', icon: '📦' },
+  ];
+
+  const navItems = user ? [...publicNavItems, ...privateNavItems] : publicNavItems;
 
   return (
     <nav className="bg-nero border-b-2 border-ripe-lemon sticky top-0 z-50">
