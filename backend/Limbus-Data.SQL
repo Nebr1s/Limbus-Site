@@ -2007,3 +2007,90 @@ INSERT INTO `identity` (
 SET @identity_id = LAST_INSERT_ID();
   
 COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Ryoshu' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('The Lord of Hongyuan');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'The Lord of Hongyuan' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'Drifting Blade of Hongyuan',
+  'https://limbuscompany.wiki.gg/images/Drifting_Blade_of_Hongyuan_Ryōshū_Full.png?e64962=&format=original',
+  'https://limbuscompany.wiki.gg/images/Drifting_Blade_of_Hongyuan_Ryōshū_Full.png?e64962=&format=original',
+  'https://limbuscompany.wiki.gg/images/Drifting_Blade_of_Hongyuan_Ryōshū_Full_Uptied.png?b71e97=&format=original',
+  1.0,   -- Blunt resistance
+  1.5,   -- Slash resistance
+  0.5,   -- Pierce resistance
+  4,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Ryoshu' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('N Corp. E.G.O.');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'N Corp. E.G.O.' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'N Corp. E.G.O::Contempt, Awe',
+  'https://limbuscompany.wiki.gg/images/N_Corp._E.G.O_Contempt%2C_Awe_Ryōshū_Full.png?a15c48=&format=original',
+  'https://limbuscompany.wiki.gg/images/N_Corp._E.G.O_Contempt%2C_Awe_Ryōshū_Full.png?a15c48=&format=original',
+  'https://limbuscompany.wiki.gg/images/N_Corp._E.G.O_Contempt%2C_Awe_Ryōshū_Full_Uptied.png?e7736e=&format=original',
+  1.5,   -- Blunt resistance
+  1.0,   -- Slash resistance
+  0.5,   -- Pierce resistance
+  4,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Ryoshu' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Edgar Family');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Edgar Family' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'Edgar Family Chief Butler',
+  'https://limbuscompany.wiki.gg/images/Edgar_Family_Chief_Butler_Ryōshū_Full.png?ed0bab=&format=original',
+  'https://limbuscompany.wiki.gg/images/Edgar_Family_Chief_Butler_Ryōshū_Full.png?ed0bab=&format=original',
+  'https://limbuscompany.wiki.gg/images/Edgar_Family_Chief_Butler_Ryōshū_Full_Uptied.png?9aefb3=&format=original',
+  0.5,   -- Blunt resistance
+  1.0,   -- Slash resistance
+  1.5,   -- Pierce resistance
+  3,     -- Speed min
+  8      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
