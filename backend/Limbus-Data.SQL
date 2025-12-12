@@ -2268,3 +2268,90 @@ INSERT INTO `identity` (
 SET @identity_id = LAST_INSERT_ID();
 
 COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Yi Sang' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Heishou Pack');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Heishou Pack' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'Heishou Pack - Wu Branch Adept',
+  'https://limbuscompany.wiki.gg/images/Heishou_Pack_-_Wu_Branch_Adept_Yi_Sang_Full.png?194ec3=&format=original',
+  'https://limbuscompany.wiki.gg/images/Heishou_Pack_-_Wu_Branch_Adept_Yi_Sang_Full.png?194ec3=&format=original',
+  'https://limbuscompany.wiki.gg/images/Heishou_Pack_-_Wu_Branch_Adept_Yi_Sang_Full_Uptied.png?1de9c5=&format=original',
+  1.0,   -- Blunt resistance
+  0.5,   -- Slash resistance
+  1.5,   -- Pierce resistance
+  4,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Yi Sang' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('N Corp. E.G.O.');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'N Corp. E.G.O.' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'N Corp. E.G.O::Fell Bullet',
+  'https://limbuscompany.wiki.gg/images/N_Corp._E.G.O_Fell_Bullet_Yi_Sang_Full.png?7afbd6=&format=original',
+  'https://limbuscompany.wiki.gg/images/N_Corp._E.G.O_Fell_Bullet_Yi_Sang_Full.png?7afbd6=&format=original',
+  'https://limbuscompany.wiki.gg/images/N_Corp._E.G.O_Fell_Bullet_Yi_Sang_Full_Uptied.png?f377fb=&format=original',
+  1.5,   -- Blunt resistance
+  0.5,   -- Slash resistance
+  1.0,   -- Pierce resistance
+  4,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Yi Sang' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Lobotomy E.G.O.');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Lobotomy E.G.O.' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'Lobotomy E.G.O::Solemn Lament',
+  'https://limbuscompany.wiki.gg/images/Lobotomy_E.G.O_Solemn_Lament_Yi_Sang_Full.png?5f1e39=&format=original',
+  'https://limbuscompany.wiki.gg/images/Lobotomy_E.G.O_Solemn_Lament_Yi_Sang_Full.png?5f1e39=&format=original',
+  'https://limbuscompany.wiki.gg/images/Lobotomy_E.G.O_Solemn_Lament_Yi_Sang_Full_Uptied.png?741d31=&format=original',
+  1.5,   -- Blunt resistance
+  1.0,   -- Slash resistance
+  0.5,   -- Pierce resistance
+  3,     -- Speed min
+  8      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
