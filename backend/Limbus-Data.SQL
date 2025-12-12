@@ -19,13 +19,6 @@ DROP TABLE IF EXISTS `sinners`;
 DROP TABLE IF EXISTS `egoskill`;
 
 -- =========================
--- USER SETUP (optional - only if needed)
--- =========================
--- CREATE USER IF NOT EXISTS 'Faust'@'172.17.0.1' IDENTIFIED BY 'warp';
--- GRANT ALL PRIVILEGES ON LimbusTest.* TO 'Faust'@'172.17.0.1';
--- FLUSH PRIVILEGES;
-
--- =========================
 -- Sinner (for categorization)
 -- =========================
 CREATE TABLE `sinners` (
@@ -48,6 +41,8 @@ CREATE TABLE `id_type` (
 -- =========================
 CREATE TABLE `identity` (
   `identity_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `img1` VARCHAR(255) DEFAULT NULL,
+  `img2` VARCHAR(255) DEFAULT NULL,
   `sinner_id` INT UNSIGNED NOT NULL,
   `type_id` INT UNSIGNED NOT NULL,
   `rarity` TINYINT UNSIGNED NOT NULL,
@@ -79,6 +74,7 @@ CREATE TABLE `identity` (
 CREATE TABLE `skill` (
   `skill_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `identity_id` INT UNSIGNED NOT NULL,
+  `image` VARCHAR(255) DEFAULT NULL,
   `skill_name` VARCHAR(120) NOT NULL,
   `skill_num` INT UNSIGNED NOT NULL,
   `skill_sub` INT NOT NULL,
@@ -196,6 +192,8 @@ INSERT INTO `identity` (
 ) VALUES (
   @sinner_id, @type_id, 1,
   'LCB Sinner',
+  https://limbuscompany.wiki.gg/images/thumb/LCB_Sinner_Yi_Sang_Full.png/498px-LCB_Sinner_Yi_Sang_Full.png?a14a64,
+  https://limbuscompany.wiki.gg/images/thumb/LCB_Sinner_Yi_Sang_Full.png/498px-LCB_Sinner_Yi_Sang_Full.png?a14a64,
   1,          -- e.g. 1.0
   2,          -- e.g. 0.5
   0.5,         -- e.g. 1.5
@@ -211,7 +209,9 @@ INSERT INTO `skill` (
   `skill_type`, `skill_affinity`, `atk_weight`,
   `min_dam`, `max_dam`, `power`, `max_power`
 ) VALUES (
-  @identity_id, 'Deflect', 1, 0,
+  @identity_id,
+  https://limbuscompany.wiki.gg/images/thumb/Deflect_Yi_Sang_Icon.png/74px-Deflect_Yi_Sang_Icon.png?8898ea, 
+  'Deflect', 1, 0,
   'Slash', 'Gloom', 1,
   11.3, 14.5, 11, 11
 );
@@ -222,7 +222,9 @@ INSERT INTO `skill` (
   `skill_type`, `skill_affinity`, `atk_weight`,
   `min_dam`, `max_dam`, `power`, `max_power`
 ) VALUES (
-  @identity_id, 'End-stop Stab', 2, 0,
+  @identity_id,
+  https://limbuscompany.wiki.gg/images/thumb/End-stop_Stab_Yi_Sang_Icon.png/74px-End-stop_Stab_Yi_Sang_Icon.png?922b48
+  ,'End-stop Stab', 2, 0,
   'Pierce', 'Envy', 1,
   20.6, 24.7, 12, 12
 );
@@ -233,7 +235,9 @@ INSERT INTO `skill` (
   `skill_type`, `skill_affinity`, `atk_weight`,
   `min_dam`, `max_dam`, `power`, `max_power`
 ) VALUES (
-  @identity_id, 'Enjamb', 3, 0,
+  @identity_id,
+  https://limbuscompany.wiki.gg/images/thumb/Enjamb_Yi_Sang_Icon.png/74px-Enjamb_Yi_Sang_Icon.png?185fd1
+  ,'Enjamb', 3, 0,
   'Slash', 'Sloth', 1,
   30.9, 33.9, 12, 12
 );
@@ -244,7 +248,9 @@ INSERT INTO `skill` (
   `skill_type`, `skill_affinity`, `atk_weight`,
   `min_dam`, `max_dam`, `power`, `max_power`
 ) VALUES (
-  @identity_id, 'Guard', 4, 0,
+  @identity_id,
+  https://limbuscompany.wiki.gg/images/thumb/LCB_Sinner_Yi_Sang_Guard_Icon.png/74px-LCB_Sinner_Yi_Sang_Guard_Icon.png?f76fb8
+  ,'Guard', 4, 0,
   'Guard', 'Gloom', 1,
   0, 0, 10, 10
 );
@@ -293,8 +299,10 @@ INSERT INTO `identity` (
   `speed_min`, `speed_max`
 ) VALUES (
   @sinner_id, @type_id, 1,
-  'LCB Sinner',
-  1,          -- e.g. 1.0
+  'LCB Sinner'
+  ,https://limbuscompany.wiki.gg/images/thumb/LCB_Sinner_Faust_Full.png/498px-LCB_Sinner_Faust_Full.png?d965fe
+  ,https://limbuscompany.wiki.gg/images/thumb/LCB_Sinner_Faust_Full.png/498px-LCB_Sinner_Faust_Full.png?d965fe
+  ,1,          -- e.g. 1.0
   2,          -- e.g. 0.5
   0.5,         -- e.g. 1.5
   2,      -- e.g. 3
@@ -309,7 +317,9 @@ INSERT INTO `skill` (
   `skill_type`, `skill_affinity`, `atk_weight`,
   `min_dam`, `max_dam`, `power`, `max_power`
 ) VALUES (
-  @identity_id, 'Downward Slash', 1, 0,
+  @identity_id,
+  https://limbuscompany.wiki.gg/images/thumb/Downward_Slash_Faust_Icon.png/74px-Downward_Slash_Faust_Icon.png?924962
+  ,'Downward Slash', 1, 0,
   'Blunt', 'Gloom', 1,
   10.6, 12, 11, 11
 );
@@ -320,7 +330,9 @@ INSERT INTO `skill` (
   `skill_type`, `skill_affinity`, `atk_weight`,
   `min_dam`, `max_dam`, `power`, `max_power`
 ) VALUES (
-  @identity_id, 'Upward Slash', 2, 0,
+  @identity_id,
+  https://limbuscompany.wiki.gg/images/thumb/Upward_Slash_Faust_Icon.png/74px-Upward_Slash_Faust_Icon.png?6de95e
+  ,'Upward Slash', 2, 0,
   'Blunt', 'sloth', 1,
   21.6, 23.7, 13, 13
 );
@@ -331,7 +343,9 @@ INSERT INTO `skill` (
   `skill_type`, `skill_affinity`, `atk_weight`,
   `min_dam`, `max_dam`, `power`, `max_power`
 ) VALUES (
-  @identity_id, 'Drilling Stab', 3, 0,
+  @identity_id,
+  https://limbuscompany.wiki.gg/images/thumb/Drilling_Stab_Faust_Icon.png/74px-Drilling_Stab_Faust_Icon.png?b67ef6
+  ,'Drilling Stab', 3, 0,
   'Pierce', 'Gluttony', 1,
   19.8, 21.8, 11, 11
 );
@@ -342,7 +356,9 @@ INSERT INTO `skill` (
   `skill_type`, `skill_affinity`, `atk_weight`,
   `min_dam`, `max_dam`, `power`, `max_power`
 ) VALUES (
-  @identity_id, 'Evade', 4, 0,
+  @identity_id,
+  https://limbuscompany.wiki.gg/images/thumb/LCB_Sinner_Faust_Evade_Icon.png/74px-LCB_Sinner_Faust_Evade_Icon.png?5944c5
+  ,'Evade', 4, 0,
   'Dodge', 'Gloom', 1,
   0, 0, 12, 12
 );
@@ -388,7 +404,9 @@ INSERT INTO `identity` (
 ) VALUES (
   @sinner_id, @type_id, 1,
   'LCB Sinner',
-  2,          -- e.g. 1.0
+  https://limbuscompany.wiki.gg/images/thumb/LCB_Sinner_Don_Quixote_Full.png/498px-LCB_Sinner_Don_Quixote_Full.png?c2eb94
+  ,https://limbuscompany.wiki.gg/images/thumb/LCB_Sinner_Don_Quixote_Full.png/498px-LCB_Sinner_Don_Quixote_Full.png?c2eb94
+  ,2,          -- e.g. 1.0
   1,          -- e.g. 0.5
   0.5,         -- e.g. 1.5
   3,      -- e.g. 3
@@ -403,7 +421,9 @@ INSERT INTO `skill` (
   `skill_type`, `skill_affinity`, `atk_weight`,
   `min_dam`, `max_dam`, `power`, `max_power`
 ) VALUES (
-  @identity_id, 'Joust', 1, 0,
+  @identity_id,
+  https://limbuscompany.wiki.gg/images/thumb/Joust_Don_Quixote_Icon.png/74px-Joust_Don_Quixote_Icon.png?274718
+  ,'Joust', 1, 0,
   'Pierce', 'Lust', 1,
   12.1, 13.4, 11, 11
 );
@@ -414,7 +434,9 @@ INSERT INTO `skill` (
   `skill_type`, `skill_affinity`, `atk_weight`,
   `min_dam`, `max_dam`, `power`, `max_power`
 ) VALUES (
-  @identity_id, 'Galloping Tilt', 2, 0,
+  @identity_id,
+  https://limbuscompany.wiki.gg/images/thumb/Galloping_Tilt_Don_Quixote_Icon.png/74px-Galloping_Tilt_Don_Quixote_Icon.png?54cebd
+  ,'Galloping Tilt', 2, 0,
   'Pierce', 'Envy', 1,
   19.7, 23.9, 16, 16
 );
