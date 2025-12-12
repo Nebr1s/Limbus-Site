@@ -2094,3 +2094,90 @@ INSERT INTO `identity` (
 SET @identity_id = LAST_INSERT_ID();
 
 COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Don Quixote' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Cinq Association');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Cinq Association' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'Cinq Assoc. East Section 3',
+  'https://limbuscompany.wiki.gg/images/Cinq_Assoc._East_Section_3_Don_Quixote_Full.png?ec3d16=&format=original',
+  'https://limbuscompany.wiki.gg/images/Cinq_Assoc._East_Section_3_Don_Quixote_Full.png?ec3d16=&format=original',
+  'https://limbuscompany.wiki.gg/images/Cinq_Assoc._East_Section_3_Don_Quixote_Full_Uptied.png?1b7126=&format=original',
+  1.0,   -- Blunt resistance
+  1.5,   -- Slash resistance
+  0.5,   -- Pierce resistance
+  4,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Don Quixote' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Heishou Pack');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Heishou Pack' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'Heishou Pack - Wei Branch',
+  'https://limbuscompany.wiki.gg/images/Heishou_Pack_-_Wei_Branch_Don_Quixote_Full.png?5c62c6=&format=original',
+  'https://limbuscompany.wiki.gg/images/Heishou_Pack_-_Wei_Branch_Don_Quixote_Full.png?5c62c6=&format=original',
+  'https://limbuscompany.wiki.gg/images/Heishou_Pack_-_Wei_Branch_Don_Quixote_Full_Uptied.png?f09d54=&format=original',
+  1.0,   -- Blunt resistance
+  0.5,   -- Slash resistance
+  1.5,   -- Pierce resistance
+  4,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Don Quixote' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Lobotomy E.G.O.');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Lobotomy E.G.O.' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'Lobotomy E.G.O::In the Name of Love and Hate',
+  'https://limbuscompany.wiki.gg/images/Lobotomy_E.G.O_In_the_Name_of_Love_and_Hate_Don_Quixote_Full.png?1e6d1e=&format=original',
+  'https://limbuscompany.wiki.gg/images/Lobotomy_E.G.O_In_the_Name_of_Love_and_Hate_Don_Quixote_Full.png?1e6d1e=&format=original',
+  'https://limbuscompany.wiki.gg/images/Lobotomy_E.G.O_In_the_Name_of_Love_and_Hate_Don_Quixote_Full_Uptied.png?5b6d24=&format=original',
+  1.0,   -- Blunt resistance
+  1.5,   -- Slash resistance
+  0.5,   -- Pierce resistance
+  4,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
