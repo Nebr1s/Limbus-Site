@@ -1949,3 +1949,61 @@ INSERT INTO `identity` (
 SET @identity_id = LAST_INSERT_ID();
 
 COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Meursault' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('The Thumb');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'The Thumb' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'The Thumb East Capo IIII',
+  'https://limbuscompany.wiki.gg/images/The_Thumb_East_Capo_IIII_Meursault_Full.png?6f0776=&format=original',
+  'https://limbuscompany.wiki.gg/images/The_Thumb_East_Capo_IIII_Meursault_Full.png?6f0776=&format=original',
+  'https://limbuscompany.wiki.gg/images/The_Thumb_East_Capo_IIII_Meursault_Full_Uptied.png?852dca=&format=original',
+  1.5,   -- Blunt resistance
+  1.0,   -- Slash resistance
+  0.5,   -- Pierce resistance
+  4,     -- Speed min
+  6      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Meursault' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Dieci Association');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Dieci Association' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'Dieci Assoc. South Section 4 Director',
+  'https://limbuscompany.wiki.gg/images/Dieci_Assoc._South_Section_4_Director_Meursault_Full.png?f83b51=&format=original',
+  'https://limbuscompany.wiki.gg/images/Dieci_Assoc._South_Section_4_Director_Meursault_Full.png?f83b51=&format=original',
+  'https://limbuscompany.wiki.gg/images/Dieci_Assoc._South_Section_4_Director_Meursault_Full_Uptied.png?81073e=&format=original',
+  0.5,   -- Blunt resistance
+  1.5,   -- Slash resistance
+  1.0,   -- Pierce resistance
+  4,     -- Speed min
+  6      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+  
+COMMIT;
