@@ -4,9 +4,11 @@ import { NextRequest, NextResponse } from 'next/server';
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
+    const sinnerParam = searchParams.get('sinner');
+    const rarityParam = searchParams.get('rarity');
     const filters = {
-      sinner: searchParams.get('sinner'),
-      rarity: searchParams.get('rarity'),
+      sinner: sinnerParam ? parseInt(sinnerParam, 10) : undefined,
+      rarity: rarityParam ? parseInt(rarityParam, 10) : undefined,
       search: searchParams.get('search'),
     };
 

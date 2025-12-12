@@ -218,56 +218,42 @@ export default function LikedPage() {
             {likedItems.map((item) => (
               <div
                 key={`${item.type}-${item.id}`}
-                className="limbus-card p-4 hover:scale-105 transition-transform duration-200"
+                className="limbus-card p-0 overflow-hidden hover:scale-105 transition-transform duration-200 cursor-pointer relative h-64"
               >
-                <div className="flex items-start justify-between mb-3">
-                  <div className="flex items-center gap-2">
-                    <div className="w-12 h-12 relative rounded-lg overflow-hidden">
-                      {item.imagePath ? (
-                        <Image
-                          src={item.imagePath}
-                          alt={item.name}
-                          fill
-                          className="object-cover"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-gray-700 flex items-center justify-center">
-                          <span className="text-2xl">👤</span>
-                        </div>
-                      )}
-                    </div>
-                    <div>
-                      <div className="text-xs text-ripe-lemon font-bold">
-                        {item.rarity}
-                      </div>
-                      <div className="text-xs text-gray-400">{item.type}</div>
-                    </div>
+                {/* Background Image */}
+                {item.imagePath ? (
+                  <Image
+                    src={item.imagePath}
+                    alt={item.name}
+                    fill
+                    className="object-cover"
+                    unoptimized
+                  />
+                ) : (
+                  <div className="w-full h-full bg-gray-700 flex items-center justify-center">
+                    <span className="text-6xl">👤</span>
                   </div>
-                  <div className="text-xs bg-nero text-ripe-lemon px-2 py-1 rounded">
-                    {item.typing}
-                  </div>
+                )}
+                
+                {/* Dark overlay for text readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
+                
+                {/* Text Overlay */}
+                <div className="absolute bottom-0 left-0 right-0 p-4">
+                  <h3 className="text-xl font-bold text-white mb-1 line-clamp-2">
+                    {item.name}
+                  </h3>
+                  <p className="text-sm text-ripe-lemon mb-3">
+                    {item.sinner}
+                  </p>
+                  <Link
+                    href={`/character/${item.id}`}
+                    className="w-full limbus-button text-sm py-2 text-center block"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    View Details
+                  </Link>
                 </div>
-
-                <h3 className="text-lg font-bold text-white mb-2 line-clamp-2">
-                  {item.name}
-                </h3>
-
-                <div className="space-y-1 text-sm mb-4">
-                  <div className="text-gray-400">
-                    <span className="text-ripe-lemon">Sinner:</span> {item.sinner}
-                  </div>
-                  <div className="text-gray-400">
-                    <span className="text-ripe-lemon">Specialty:</span>{" "}
-                    {item.specialty}
-                  </div>
-                </div>
-
-                <Link
-                  href={`/character/${item.id}`}
-                  className="w-full limbus-button text-sm py-2 text-center block"
-                >
-                  View Details
-                </Link>
               </div>
             ))}
           </div>

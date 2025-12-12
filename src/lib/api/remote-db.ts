@@ -86,7 +86,7 @@ export const remoteIdentityApi = {
           i.slash,
           i.pierce,
           i.blunt,
-          i.identity_image_url as imagePath,
+          COALESCE(i.img1, i.img2, i.identity_image_url) as imagePath,
           COALESCE(sk.skill_type, 'Slash') as typing,
           COALESCE(sk.skill_affinity, 'None') as specialty
         FROM identity i
@@ -128,7 +128,7 @@ export const remoteIdentityApi = {
 
   getById: async (id: number): Promise<ApiResponse<Identity>> => {
     try {
-      const identities = await queryDatabase<Identity>(`
+      const identities = await queryDatabase<any>(`
         SELECT 
           i.identity_id as id,
           i.identity_name as name,
@@ -142,7 +142,10 @@ export const remoteIdentityApi = {
           i.slash,
           i.pierce,
           i.blunt,
-          i.identity_image_url as imagePath,
+          COALESCE(i.img1, i.img2, i.identity_image_url) as imagePath,
+          i.img1 as img1,
+          i.img2 as img2,
+          i.identity_image_url as identity_image_url,
           COALESCE(sk.skill_type, 'Slash') as typing,
           COALESCE(sk.skill_affinity, 'None') as specialty
         FROM identity i

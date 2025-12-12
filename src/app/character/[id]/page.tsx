@@ -20,6 +20,8 @@ export default function CharacterPage() {
   const [isLiked, setIsLiked] = useState(false);
   const [isOwned, setIsOwned] = useState<boolean | null>(null);
   const [itemType, setItemType] = useState<"identity" | "ego" | null>(null);
+  const [showBackButton, setShowBackButton] = useState(false);
+  const [useImg1, setUseImg1] = useState(true); // Toggle between img1 and img2
 
   // Check authentication
   useEffect(() => {
@@ -36,6 +38,17 @@ export default function CharacterPage() {
     };
 
     checkAuth();
+  }, []);
+
+  // Handle scroll to show/hide back button when navbar is scrolled away
+  useEffect(() => {
+    const handleScroll = () => {
+      // Show back button when scrolled past navbar (approximately 80px)
+      setShowBackButton(window.scrollY > 80);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Fetch character data from database
@@ -56,13 +69,20 @@ export default function CharacterPage() {
           const identity = identityResponse.data as any;
           setItemType("identity");
 
+          // Determine which image to use initially (prefer img1 if available)
+          const initialImage = identity.img1 || identity.img2 || identity.identity_image_url || identity.imagePath;
+          setUseImg1(!!identity.img1); // Start with img1 if it exists
+
           setCharacter({
             id: identity.id,
             name: identity.sinnerName || "Unknown",
             identityName: identity.name,
             sinner: identity.sinnerName || "Unknown",
-            rarity: identity.rarity.toString(),
-            imagePath: identity.imagePath,
+            rarity: identity.rarity,
+            imagePath: initialImage,
+            img1: identity.img1,
+            img2: identity.img2,
+            identity_image_url: identity.identity_image_url,
           });
         } else if (egoResponse.success) {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -242,6 +262,43 @@ export default function CharacterPage() {
     }
   };
 
+  // Toggle between img1 and img2
+  const toggleImage = () => {
+    if (!character) return;
+    
+    if (useImg1 && character.img2) {
+      // Switch to img2
+      setUseImg1(false);
+      setCharacter({
+        ...character,
+        imagePath: character.img2,
+      });
+    } else if (!useImg1 && character.img1) {
+      // Switch to img1
+      setUseImg1(true);
+      setCharacter({
+        ...character,
+        imagePath: character.img1,
+      });
+    }
+  };
+
+  // Helper to map numeric rarity to display string
+  const mapRarityToDisplay = (numRarity: number): string => {
+    switch (numRarity) {
+      case 1: return "0";
+      case 2: return "00";
+      case 3: return "000";
+      default: return numRarity.toString();
+    }
+  };
+
+  // Check if image toggle should be available (both img1 and img2 exist, and rarity is 2 or 3)
+  const canToggleImage = itemType === "identity" && 
+    character?.img1 && 
+    character?.img2 && 
+    (character.rarity === 2 || character.rarity === 3);
+
   // Loading state
   if (loading) {
     return (
@@ -273,92 +330,135 @@ export default function CharacterPage() {
 
   return (
     <div className="min-h-screen bg-gray-100 relative">
-      {/* Back Button */}
-      <div className="absolute top-4 left-4 z-20">
-        <Link
-          href="/search"
-          className="bg-nero text-ripe-lemon border-2 border-ripe-lemon px-4 py-2 rounded-lg font-semibold transition-all duration-200 hover:bg-ripe-lemon hover:text-nero"
-        >
-          ← Back
-        </Link>
-      </div>
+      {/* Back Button - Only visible when scrolled */}
+      {showBackButton && (
+        <div className="fixed top-4 left-4 z-30 transition-opacity duration-300">
+          <Link
+            href="/search"
+            className="bg-nero text-ripe-lemon border-2 border-ripe-lemon px-4 py-2 rounded-lg font-semibold transition-all duration-200 hover:bg-ripe-lemon hover:text-nero"
+          >
+            ← Back
+          </Link>
+        </div>
+      )}
 
       {/* Fullscreen Image Container */}
       <div className="fixed inset-0 w-full h-full z-0">
+        {character.imagePath ? (
             <Image
-          src={character.imagePath || `/images/${character.identityName}.png`}
+            src={character.imagePath}
               alt={character.name}
               fill
               className="object-cover"
-          priority
+            priority
+            unoptimized
             />
-        {/* Dark overlay for better text readability */}
-        <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+        ) : (
+          <div className="w-full h-full bg-gray-800 flex items-center justify-center">
+            <span className="text-6xl">👤</span>
           </div>
+        )}
+        {/* Dark overlay for text readability - matching card style */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
+            </div>
 
       {/* Content Overlay */}
       <div className="relative z-10 min-h-screen flex flex-col justify-between p-4 md:p-8">
-        {/* Character Info - Top */}
-        <div className="mt-16 md:mt-20">
-          <div className="bg-black bg-opacity-70 rounded-lg p-4 md:p-6 max-w-md">
-            <h1 className="text-2xl md:text-4xl font-bold text-ripe-lemon mb-2">
-              {character.name}
-            </h1>
-            <p className="text-lg md:text-xl text-white mb-2">
-              {character.identityName}
-            </p>
-            <div className="flex items-center gap-4 text-white">
-              <span className="text-sm md:text-base">ID: {character.id}</span>
-              <span className="text-sm md:text-base">Rarity: {character.rarity}</span>
-            </div>
+        {/* Top Right - Image Toggle Button */}
+        {canToggleImage && (
+          <div className="absolute top-4 right-4 md:top-8 md:right-8">
+            <button
+              onClick={toggleImage}
+              className="bg-black bg-opacity-70 text-ripe-lemon border-2 border-ripe-lemon px-4 py-3 rounded-lg font-semibold transition-all duration-200 hover:bg-ripe-lemon hover:text-nero hover:bg-opacity-90"
+              title={useImg1 ? "Switch to alternate art" : "Switch to base art"}
+            >
+              {useImg1 ? "🔄 Alt Art" : "🔄 Base Art"}
+            </button>
           </div>
-        </div>
+        )}
 
-        {/* Action Buttons - Bottom (only if logged in) */}
-        {user ? (
-          <div className="flex gap-4 justify-center md:justify-start mb-8 md:mb-12">
-            <button
-              onClick={handleLike}
-              className={`px-6 py-3 rounded-lg font-semibold text-lg transition-all duration-200 transform active:scale-95 ${
-                isLiked
-                  ? "bg-ripe-lemon text-nero border-2 border-ripe-lemon shadow-lg shadow-ripe-lemon/50"
-                  : "bg-nero text-ripe-lemon border-2 border-ripe-lemon hover:bg-ripe-lemon hover:text-nero"
-              }`}
-            >
-              {isLiked ? "❤️ Liked" : "🤍 Like"}
-            </button>
-            <button
-              onClick={handleCollection}
-              className={`px-6 py-3 rounded-lg font-semibold text-lg transition-all duration-200 transform active:scale-95 ${
-                isOwned === true
-                  ? "bg-green-600 text-white border-2 border-green-600 hover:bg-green-700 shadow-lg shadow-green-600/50"
-                  : isOwned === false
-                  ? "bg-gray-600 text-white border-2 border-gray-600 hover:bg-gray-700 shadow-lg shadow-gray-600/50"
-                  : "bg-nero text-ripe-lemon border-2 border-ripe-lemon hover:bg-ripe-lemon hover:text-nero"
-              }`}
-            >
-              {isOwned === true
-                ? "✓ Owned"
-                : isOwned === false
-                ? "✗ Unowned"
-                : "📦 Add to Collection"}
-            </button>
-          </div>
-        ) : (
-          <div className="mb-8 md:mb-12 text-center">
-            <p className="text-white text-lg mb-4 bg-black bg-opacity-70 rounded-lg p-4 inline-block">
-              Login to like and track your collection
-            </p>
-            <div className="mt-4">
-              <Link
-                href="/login"
-                className="limbus-button inline-block"
-              >
-                Login / Sign Up
-              </Link>
+        {/* Empty top section - just for spacing */}
+        <div></div>
+
+        {/* Bottom Section - Info Box and Action Buttons */}
+        <div className="mb-8 md:mb-12">
+          {user ? (
+            <div className="flex flex-col md:flex-row gap-4 items-center md:items-end justify-center md:justify-start">
+              {/* Character Info Box - Smaller */}
+              <div className="bg-black bg-opacity-70 rounded-lg p-3 md:p-4 max-w-xs">
+                <h1 className="text-xl md:text-2xl font-bold text-ripe-lemon mb-1">
+                  {character.identityName}
+                </h1>
+                <p className="text-base md:text-lg text-white mb-1">
+                  {character.name}
+                </p>
+                <div className="flex items-center gap-4 text-white">
+                  <span className="text-xs md:text-sm">Rarity: {mapRarityToDisplay(character.rarity)}</span>
                 </div>
               </div>
-            )}
+
+              {/* Action Buttons */}
+              <div className="flex gap-4">
+                <button
+                  onClick={handleLike}
+                  className={`px-6 py-3 rounded-lg font-semibold text-lg transition-all duration-200 transform active:scale-95 ${
+                    isLiked
+                      ? "bg-ripe-lemon text-nero border-2 border-ripe-lemon shadow-lg shadow-ripe-lemon/50"
+                      : "bg-nero text-ripe-lemon border-2 border-ripe-lemon hover:bg-ripe-lemon hover:text-nero"
+                  }`}
+                >
+                  {isLiked ? "❤️ Liked" : "🤍 Like"}
+                </button>
+                <button
+                  onClick={handleCollection}
+                  className={`px-6 py-3 rounded-lg font-semibold text-lg transition-all duration-200 transform active:scale-95 ${
+                    isOwned === true
+                      ? "bg-green-600 text-white border-2 border-green-600 hover:bg-green-700 shadow-lg shadow-green-600/50"
+                      : isOwned === false
+                      ? "bg-gray-600 text-white border-2 border-gray-600 hover:bg-gray-700 shadow-lg shadow-gray-600/50"
+                      : "bg-nero text-ripe-lemon border-2 border-ripe-lemon hover:bg-ripe-lemon hover:text-nero"
+                  }`}
+                >
+                  {isOwned === true
+                    ? "✓ Owned"
+                    : isOwned === false
+                    ? "✗ Unowned"
+                    : "📦 Add to Collection"}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="flex flex-col md:flex-row gap-4 items-center md:items-end justify-center md:justify-start">
+              {/* Character Info Box - Smaller */}
+              <div className="bg-black bg-opacity-70 rounded-lg p-3 md:p-4 max-w-xs">
+                <h1 className="text-xl md:text-2xl font-bold text-ripe-lemon mb-1">
+                  {character.identityName}
+                </h1>
+                <p className="text-base md:text-lg text-white mb-1">
+                  {character.name}
+                </p>
+                <div className="flex items-center gap-4 text-white">
+                  <span className="text-xs md:text-sm">Rarity: {mapRarityToDisplay(character.rarity)}</span>
+                </div>
+              </div>
+
+              {/* Login Prompt */}
+              <div className="text-center">
+                <p className="text-white text-lg mb-4 bg-black bg-opacity-70 rounded-lg p-4 inline-block">
+                  Login to like and track your collection
+                </p>
+                <div className="mt-4">
+                  <Link
+                    href="/login"
+                    className="limbus-button inline-block"
+                  >
+                    Login / Sign Up
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

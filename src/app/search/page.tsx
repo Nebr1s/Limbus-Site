@@ -45,11 +45,8 @@ const specialties = [
 
 export default function SearchPage() {
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedType, setSelectedType] = useState("All");
   const [selectedRarity, setSelectedRarity] = useState("All");
-  const [selectedTyping, setSelectedTyping] = useState("All");
   const [selectedSinner, setSelectedSinner] = useState("All");
-  const [selectedSpecialty, setSelectedSpecialty] = useState("All");
 
   // State for database data
   const [allItems, setAllItems] = useState<DisplayItem[]>([]);
@@ -77,16 +74,22 @@ export default function SearchPage() {
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             (identitiesResponse.data as any[])
               // eslint-disable-next-line @typescript-eslint/no-explicit-any
-              .map((identity: any) => ({
-                id: identity.id as number,
-                name: identity.name as string,
-                type: "ID" as const,
-                rarity: (identity.rarity as number).toString(),
-                typing: (identity.typing as string) || "Slash", // Default typing
-                sinner: (identity.sinnerName as string) || "Unknown",
-                specialty: (identity.specialty as string) || "None",
-                imagePath: identity.imagePath as string,
-              }));
+              .map((identity: any) => {
+                // Convert database rarity (1, 2, 3) to display format ("0", "00", "000")
+                const rarityMap: Record<number, string> = { 1: "0", 2: "00", 3: "000" };
+                const rarity = rarityMap[identity.rarity as number] || "0";
+                
+                return {
+                  id: identity.id as number,
+                  name: identity.name as string,
+                  type: "ID" as const,
+                  rarity: rarity,
+                  typing: (identity.typing as string) || "Slash",
+                  sinner: (identity.sinnerName as string) || "Unknown",
+                  specialty: (identity.specialty as string) || "None",
+                  imagePath: identity.imagePath as string,
+                };
+              });
           items.push(...identityItems);
         }
 
@@ -134,42 +137,28 @@ export default function SearchPage() {
       const matchesSearch =
         item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         item.sinner.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchesType = selectedType === "All" || item.type === selectedType;
       const matchesRarity =
         selectedRarity === "All" || item.rarity === selectedRarity;
-      const matchesTyping =
-        selectedTyping === "All" || item.typing === selectedTyping;
       const matchesSinner =
         selectedSinner === "All" || item.sinner === selectedSinner;
-      const matchesSpecialty =
-        selectedSpecialty === "All" || item.specialty === selectedSpecialty;
 
       return (
         matchesSearch &&
-        matchesType &&
         matchesRarity &&
-        matchesTyping &&
-        matchesSinner &&
-        matchesSpecialty
+        matchesSinner
       );
     });
   }, [
     allItems,
     searchTerm,
-    selectedType,
     selectedRarity,
-    selectedTyping,
     selectedSinner,
-    selectedSpecialty,
   ]);
 
   const clearFilters = () => {
     setSearchTerm("");
-    setSelectedType("All");
     setSelectedRarity("All");
-    setSelectedTyping("All");
     setSelectedSinner("All");
-    setSelectedSpecialty("All");
   };
 
   // Loading state
@@ -244,28 +233,14 @@ export default function SearchPage() {
             </div>
           </div>
 
-          {/* Filter Row 1 */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4">
+          {/* Filters */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
             <div>
-              <label className="block text-sm font-semibold text-ripe-lemon mb-2">
-                Type
-              </label>
-              <select
-                value={selectedType}
-                onChange={(e) => setSelectedType(e.target.value)}
-                className="w-full limbus-input"
-              >
-                <option value="All">All Types</option>
-                <option value="ID">Identities</option>
-                <option value="EGO">EGOs</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-ripe-lemon mb-2">
+              <label htmlFor="filter-rarity" className="block text-sm font-semibold text-ripe-lemon mb-2">
                 Rarity
               </label>
               <select
+                id="filter-rarity"
                 value={selectedRarity}
                 onChange={(e) => setSelectedRarity(e.target.value)}
                 className="w-full limbus-input"
@@ -280,28 +255,11 @@ export default function SearchPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-ripe-lemon mb-2">
-                Typing
-              </label>
-              <select
-                value={selectedTyping}
-                onChange={(e) => setSelectedTyping(e.target.value)}
-                className="w-full limbus-input"
-              >
-                <option value="All">All Typings</option>
-                {typings.map((typing) => (
-                  <option key={typing} value={typing}>
-                    {typing}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-ripe-lemon mb-2">
+              <label htmlFor="filter-sinner" className="block text-sm font-semibold text-ripe-lemon mb-2">
                 Sinner
               </label>
               <select
+                id="filter-sinner"
                 value={selectedSinner}
                 onChange={(e) => setSelectedSinner(e.target.value)}
                 className="w-full limbus-input"
@@ -310,27 +268,6 @@ export default function SearchPage() {
                 {sinners.map((sinner) => (
                   <option key={sinner} value={sinner}>
                     {sinner}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          {/* Filter Row 2 */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-            <div>
-              <label className="block text-sm font-semibold text-ripe-lemon mb-2">
-                Specialty
-              </label>
-              <select
-                value={selectedSpecialty}
-                onChange={(e) => setSelectedSpecialty(e.target.value)}
-                className="w-full limbus-input"
-              >
-                <option value="All">Any Specialty</option>
-                {specialties.map((specialty) => (
-                  <option key={specialty} value={specialty}>
-                    {specialty}
                   </option>
                 ))}
               </select>
@@ -357,54 +294,41 @@ export default function SearchPage() {
           {filteredItems.map((item) => (
             <div
               key={item.id}
-              className="limbus-card p-4 hover:scale-105 transition-transform duration-200"
+              className="limbus-card p-0 overflow-hidden hover:scale-105 transition-transform duration-200 cursor-pointer relative h-64"
             >
-              <div className="flex items-start justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <div className="w-12 h-12 relative rounded-lg overflow-hidden">
-                    <Image
-                      src={`/images/${item.sinner.replace(/\s+/g, "_")}.png`}
-                      alt={item.name}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <div>
-                    <div className="text-xs text-ripe-lemon font-bold">
-                      {item.rarity}
-                    </div>
-                    <div className="text-xs text-gray-400">{item.type}</div>
-                  </div>
+              {/* Background Image */}
+              {item.imagePath ? (
+                <Image
+                  src={item.imagePath}
+                  alt={item.name}
+                  fill
+                  className="object-cover"
+                  unoptimized
+                />
+              ) : (
+                <div className="w-full h-full bg-gray-700 flex items-center justify-center">
+                  <span className="text-6xl">👤</span>
                 </div>
-                <div className="text-xs bg-nero text-ripe-lemon px-2 py-1 rounded">
-                  {item.typing}
-                </div>
-              </div>
-
-              <h3 className="text-lg font-bold text-white mb-2 line-clamp-2">
-                {item.name}
-              </h3>
-
-              <div className="space-y-1 text-sm">
-                <div className="text-gray-400">
-                  <span className="text-ripe-lemon">Sinner:</span> {item.sinner}
-                </div>
-                <div className="text-gray-400">
-                  <span className="text-ripe-lemon">Specialty:</span>{" "}
-                  {item.specialty}
-                </div>
-              </div>
-
-              <div className="mt-4 flex gap-2">
+              )}
+              
+              {/* Dark overlay for text readability */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
+              
+              {/* Text Overlay */}
+              <div className="absolute bottom-0 left-0 right-0 p-4">
+                <h3 className="text-xl font-bold text-white mb-1 line-clamp-2">
+                  {item.name}
+                </h3>
+                <p className="text-sm text-ripe-lemon mb-3">
+                  {item.sinner}
+                </p>
                 <a
                   href={`/character/${item.id}`}
-                  className="flex-1 limbus-button text-sm py-2 text-center"
+                  className="w-full limbus-button text-sm py-2 text-center block"
+                  onClick={(e) => e.stopPropagation()}
                 >
                   View Details
                 </a>
-                <button className="px-3 py-2 bg-tamarillo text-white rounded-lg hover:bg-white hover:text-tamarillo transition-colors text-sm">
-                  Add to Team
-                </button>
               </div>
             </div>
           ))}

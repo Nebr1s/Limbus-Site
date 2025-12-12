@@ -76,21 +76,6 @@ passives (passive_id, identity_id, passive_name, etc.)
    - Teams page can now use real data
    - Character detail pages will show actual database information
 
-## Troubleshooting
-
-### Connection Issues
-
-- Make sure your MySQL server is running
-- Verify the IP address and port are correct
-- Check that the database `LimbusTest` exists
-- Ensure user `faust` has proper permissions
-
-### Data Issues
-
-- Make sure your tables have data
-- Check that the table names match exactly
-- Verify the column names are correct
-
 ### Test Commands
 
 ```bash
@@ -104,4 +89,10 @@ npm run dev
 # http://localhost:3000/test-db
 ```
 
-Your database is now ready to power your Limbus Company website! 🚀
+## Order of Files
+
+1. Limbus-Data.sql
+2. User-Table.sql
+3. Team-Table.sql
+4. User-Likes-Table.sql
+5. User-Collection-Table.sql

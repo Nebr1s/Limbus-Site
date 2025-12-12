@@ -291,9 +291,12 @@ export default function TeamsPage() {
 
     try {
       const response = await identityApi.getAll({ sinner: sinnerId });
+      console.log("API Response for sinner", sinnerId, ":", response);
       if (response.success && response.data) {
+        console.log("Identities found:", response.data.length, response.data);
         setAvailableIdentities(response.data);
       } else {
+        console.log("No identities - success:", response.success, "data:", response.data);
         setAvailableIdentities([]);
       }
     } catch (error) {
@@ -561,7 +564,7 @@ export default function TeamsPage() {
                 </div>
 
                 {/* Character Grid - Show 12 sinners */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 md:gap-2.5 lg:gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-2 md:gap-2.5 lg:gap-3">
                   {BASE_SINNERS.map((sinner) => {
                     const identityId = currentTeam.characters[sinner.sinnerId];
                     const identity = identityId ? identityData[identityId] : null;
@@ -572,35 +575,36 @@ export default function TeamsPage() {
                         className="relative cursor-pointer transition-all duration-200 hover:scale-105"
                         onClick={() => handleSinnerClick(sinner.sinnerId)}
                       >
-                        <div className="limbus-card p-0 text-center relative overflow-hidden h-36 sm:h-40 md:h-44 lg:h-52 xl:h-64 2xl:h-80">
+                        <div className="limbus-card p-0 text-center relative overflow-hidden aspect-square w-full">
                           {identity?.imagePath ? (
                             <Image
                               src={identity.imagePath}
                               alt={identity.name || sinner.name}
                               fill
-                              className="object-cover"
+                              className="object-cover object-center"
+                              unoptimized
                             />
                           ) : (
                             <div className="w-full h-full bg-gray-700 flex items-center justify-center">
                               <span className="text-4xl">👤</span>
                             </div>
                           )}
+                          {identity && (
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleRemoveIdentity(sinner.sinnerId);
+                              }}
+                              className="absolute top-1 right-1 w-6 h-6 bg-red-600 rounded-full flex items-center justify-center text-white text-sm font-bold hover:bg-red-700 z-10"
+                              title="Remove identity"
+                            >
+                              ×
+                            </button>
+                          )}
                           <div className="absolute bottom-0 left-0 right-0 p-1.5 md:p-2 bg-gradient-to-t from-black/80 to-transparent">
                             <div className="text-xs md:text-sm font-semibold text-white truncate">
                               {identity?.name || sinner.name}
                             </div>
-                            {identity && (
-                              <button
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  handleRemoveIdentity(sinner.sinnerId);
-                                }}
-                                className="absolute top-1 right-1 w-5 h-5 bg-red-600 rounded-full flex items-center justify-center text-white text-xs hover:bg-red-700"
-                                title="Remove identity"
-                              >
-                                ×
-                              </button>
-                            )}
                           </div>
                         </div>
                         {!identity && (
@@ -860,13 +864,14 @@ export default function TeamsPage() {
                     onClick={() => handleSelectIdentity(identity.id)}
                     className="cursor-pointer transition-all duration-200 hover:scale-105"
                   >
-                    <div className="limbus-card p-0 text-center relative overflow-hidden h-48">
+                    <div className="limbus-card p-0 text-center relative overflow-hidden aspect-square">
                       {identity.imagePath ? (
                         <Image
                           src={identity.imagePath}
                           alt={identity.name}
                           fill
-                          className="object-cover"
+                          className="object-cover object-center"
+                          unoptimized
                         />
                       ) : (
                         <div className="w-full h-full bg-gray-700 flex items-center justify-center">
