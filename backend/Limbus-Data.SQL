@@ -2181,3 +2181,90 @@ INSERT INTO `identity` (
 SET @identity_id = LAST_INSERT_ID();
 
 COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Faust' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Lobotomy E.G.O.');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Lobotomy E.G.O.' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'Lobotomy E.G.O::Regret',
+  'https://limbuscompany.wiki.gg/images/Lobotomy_E.G.O_Regret_Faust_Full.png?4e0ac6=&format=original',
+  'https://limbuscompany.wiki.gg/images/Lobotomy_E.G.O_Regret_Faust_Full.png?4e0ac6=&format=original',
+  'https://limbuscompany.wiki.gg/images/Lobotomy_E.G.O_Regret_Faust_Full_Uptied.png?3a93aa=&format=original',
+  1.0,   -- Blunt resistance
+  0.5,   -- Slash resistance
+  1.5,   -- Pierce resistance
+  3,     -- Speed min
+  6      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Faust' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Heishou Pack');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Heishou Pack' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'Heishou Pack - Mao Branch Adept',
+  'https://limbuscompany.wiki.gg/images/Heishou_Pack_-_Mao_Branch_Adept_Faust_Full.png?cb56cf=&format=original',
+  'https://limbuscompany.wiki.gg/images/Heishou_Pack_-_Mao_Branch_Adept_Faust_Full.png?cb56cf=&format=original',
+  'https://limbuscompany.wiki.gg/images/Heishou_Pack_-_Mao_Branch_Adept_Faust_Full_Uptied.png?497787=&format=original',
+  1.5,   -- Blunt resistance
+  0.5,   -- Slash resistance
+  1.0,   -- Pierce resistance
+  4,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Faust' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Shi Association');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Shi Association' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'Shi Assoc. East Section 3',
+  'https://limbuscompany.wiki.gg/images/Shi_Assoc._East_Section_3_Faust_Full.png?418a43=&format=original',
+  'https://limbuscompany.wiki.gg/images/Shi_Assoc._East_Section_3_Faust_Full.png?418a43=&format=original',
+  'https://limbuscompany.wiki.gg/images/Shi_Assoc._East_Section_3_Faust_Full_Uptied.png?3cdcd6=&format=original',
+  1.5,   -- Blunt resistance
+  1.0,   -- Slash resistance
+  0.5,   -- Pierce resistance
+  3,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
