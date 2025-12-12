@@ -440,8 +440,8 @@ INSERT INTO `identity` (
   @sinner_id, @type_id, 1,
   'LCB Sinner',
   'https://limbuscompany.wiki.gg/images/LCB_Sinner_Don_Quixote_Full.png?c2eb94=&format=original',
-  'https://limbuscompany.wiki.gg/images/LCB_Sinner_Don_Quixote_Full.png?c2eb94=&format=original'
-  ,'https://limbuscompany.wiki.gg/images/LCB_Sinner_Don_Quixote_Full.png?c2eb94=&format=original'
+  'https://limbuscompany.wiki.gg/images/LCB_Sinner_Don_Quixote_Full.png?c2eb94=&format=original',
+  'https://limbuscompany.wiki.gg/images/LCB_Sinner_Don_Quixote_Full.png?c2eb94=&format=original',
   ,2,          -- e.g. 1.0
   1,          -- e.g. 0.5
   0.5,         -- e.g. 1.5
@@ -1558,7 +1558,7 @@ INSERT INTO `skill` (
   `skill_type`, `skill_affinity`, `atk_weight`,
   `min_dam`, `max_dam`, `power`, `max_power`
 ) VALUES (
-  @identity_id,'hhttps://limbuscompany.wiki.gg/images/thumb/Liu_Section_6_Gregor_Guard_Icon.png/74px-Liu_Section_6_Gregor_Guard_Icon.png?2106a0', 'Guard', 4, 0,
+  @identity_id,'https://limbuscompany.wiki.gg/images/thumb/Liu_Section_6_Gregor_Guard_Icon.png/74px-Liu_Section_6_Gregor_Guard_Icon.png?2106a0', 'Guard', 4, 0,
   'Guard', 'Sloth', 1,
   0, 0, 13, 13
 );
@@ -1949,4 +1949,3 @@ INSERT INTO `identity` (
 SET @identity_id = LAST_INSERT_ID();
 
 COMMIT;
-
