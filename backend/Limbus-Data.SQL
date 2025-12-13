@@ -2355,3 +2355,90 @@ INSERT INTO `identity` (
 SET @identity_id = LAST_INSERT_ID();
 
 COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Faust' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Wuthering Heights');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Wuthering Heights' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 2,
+  'Wuthering Heights Butler',
+  'https://limbuscompany.wiki.gg/images/Wuthering_Heights_Butler_Faust_Full.png?4277bb=&format=original',
+  'https://limbuscompany.wiki.gg/images/Wuthering_Heights_Butler_Faust_Full.png?4277bb=&format=original',
+  'https://limbuscompany.wiki.gg/images/Wuthering_Heights_Butler_Faust_Full_Uptied.png?64781f=&format=original',
+  0.5,   -- Blunt resistance
+  1.0,   -- Slash resistance
+  1.5,   -- Pierce resistance
+  3,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Ryoshu' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('District 20');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'District 20' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 2,
+  'District 20 Yurodivy',
+  'https://limbuscompany.wiki.gg/images/District_20_Yurodivy_Ryōshū_Full.png?6d8207=&format=original',
+  'https://limbuscompany.wiki.gg/images/District_20_Yurodivy_Ryōshū_Full.png?6d8207=&format=original',
+  'https://limbuscompany.wiki.gg/images/District_20_Yurodivy_Ryōshū_Full_Uptied.png?a83306=&format=original',
+  1.5,   -- Blunt resistance
+  1.0,   -- Slash resistance
+  0.5,   -- Pierce resistance
+  4,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Outis' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Seven Association');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Seven Association' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'Seven Association South Section 6 Director',
+  'https://limbuscompany.wiki.gg/images/Seven_Assoc._South_Section_6_Director_Outis_Full.png?171270=&format=original',
+  'https://limbuscompany.wiki.gg/images/Seven_Assoc._South_Section_6_Director_Outis_Full.png?171270=&format=original',
+  'https://limbuscompany.wiki.gg/images/Seven_Assoc._South_Section_6_Director_Outis_Full_Uptied.png?94753d=&format=original',
+  0.5,   -- Blunt resistance
+  1.5,   -- Slash resistance
+  1.0,   -- Pierce resistance
+  5,     -- Speed min
+  8      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
