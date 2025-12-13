@@ -12,43 +12,29 @@ A Next.js website for Limbus Company featuring sinners, identities, and EGOs.
 ## Setup
 
 1. **Clone the repository:**
+
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/Nebr1s/Limbus-Site
    cd limbus-site
    ```
 
 2. **Install dependencies:**
+
    ```bash
    npm install
    ```
 
-3. **Set up environment variables:**
-   ```bash
-   cp env.example .env.local
-   ```
-   Then edit `.env.local` with your database configuration.
+### VERY IMPORTANT
 
-4. **Set up the database:**
-   - Install MySQL or use XAMPP
-   - Create the database using the SQL scripts
-   - Update your `.env.local` file
+3. **Set up the database:**
 
-5. **Run the development server:**
+   - Install DBeaver and Check the **MYSQL_SETUP.md** in the **Backend** folder.
+
+4. **Run the development server:**
    ```bash
    npm run dev
    ```
-
-## Database Setup
-
-The project uses MySQL with the following tables:
-- `sinners` - Character information
-- `identities` - Different versions of characters
-- `egos` - Special abilities
-
-## Tech Stack
-
-- Next.js 15
-- React 19
-- TypeScript
-- MySQL
-- Tailwind CSS
+5. **Check for functionality in:**
+   ```url
+   http://localhost:3000
+   ```

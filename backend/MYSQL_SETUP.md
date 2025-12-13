@@ -1,98 +1,70 @@
 # MySQL Database Setup Guide
 
-Your Limbus Company website is now configured to work with your MySQL database!
+This guide will help you set up the MySQL database using Docker for your Limbus Company website.
 
-## Database Configuration
+## Docker Setup
 
-- **Host**: 127.27.160.1
-- **Port**: 3306
-- **Database**: LimbusTest
-- **Username**: root
-- **Password**: limbuscompany
+### 1. Pull and Run MySQL Docker Container
 
-## Quick Test
-
-1. **Test the connection**:
-
-   ```bash
-   node test-db-connection.js
-   ```
-
-2. **Visit the test page**:
-   Go to `http://localhost:3000/test-db` to see if data loads correctly
-
-## What's Been Updated
-
-### ✅ **Database Connection**
-
-- Changed from PostgreSQL to MySQL
-- Updated connection settings to match your database
-- Configured proper MySQL connection pool
-
-### ✅ **API Queries**
-
-- Updated all SQL queries to match your MySQL schema
-- Fixed table names (`identity` instead of `identities`, `egoskill` instead of `egos`)
-- Added proper JOINs to get sinner names
-
-### ✅ **Schema Mapping**
-
-- **Sinners**: `sinners` table → `sinner_id`, `sinner_name`
-- **Identities**: `identity` table → `identity_id`, `identity_name`, etc.
-- **EGOs**: `egoskill` table → `egoskill_id`, `skill_name`, etc.
-
-## Database Schema Used
-
-Based on your MySQL schema:
-
-```sql
--- Main tables
-sinners (sinner_id, sinner_name)
-identity (identity_id, sinner_id, identity_name, rarity, health_base, etc.)
-egoskill (egoskill_id, sinner_id, skill_name, ego_class, etc.)
-skill (skill_id, identity_id, skill_name, etc.)
-passives (passive_id, identity_id, passive_name, etc.)
-```
-
-## Next Steps
-
-1. **Test the connection**:
-
-   ```bash
-   node test-db-connection.js
-   ```
-
-2. **Visit the test page**:
-
-   - Go to `http://localhost:3000/test-db`
-   - Check if data loads correctly
-
-3. **Update your search page**:
-
-   - The search page will now pull real data from your database
-   - All identities and EGOs will be loaded dynamically
-
-4. **Update other pages**:
-   - Teams page can now use real data
-   - Character detail pages will show actual database information
-
-### Test Commands
+Run the following command to start a MySQL container:
 
 ```bash
-# Test connection
-node test-db-connection.js
-
-# Start development server
-npm run dev
-
-# Visit test page
-# http://localhost:3000/test-db
+docker run --name limbus-mysql \
+  -e MYSQL_ROOT_PASSWORD=limbuscompany \
+  -e MYSQL_DATABASE=LimbusTest \
+  -e MYSQL_USER=faust \
+  -e MYSQL_PASSWORD=swei \
+  -p 3306:3306 \
+  -d mysql:8.0
 ```
 
-## Order of Files
+**Container Details:**
 
-1. Limbus-Data.sql
-2. User-Table.sql
-3. Team-Table.sql
-4. User-Likes-Table.sql
-5. User-Collection-Table.sql
+- **Container Name**: `limbus-mysql`
+- **Root Password**: `limbuscompany`
+- **Database Name**: `LimbusTest`
+- **User**: `faust`
+- **User Password**: `swei`
+- **Port**: `3306` (mapped to host port 3306)
+
+### 2. Verify Container is Running
+
+```bash
+docker ps
+```
+
+You should see the `limbus-mysql` container running.
+
+### 3. Stop/Start Container
+
+Go to Docker Desktop to see it.
+
+## Database Configuration in DBeaver
+
+- **Database Type**: `MySQL`
+- **Host**: `localhost` (or `127.0.0.1` when connecting from your machine)
+- **Port**: `3306`
+- **Database**: `LimbusTest`
+- **Root Username**: `root`
+- **Root Password**: `limbuscompany`
+
+## SQL File Setup
+
+**IMPORTANT**: You must run the SQL files in the following order for the database to function correctly + Container _MUST_ be running:
+
+### Order of Files (Run in this exact order):
+
+1. **Limbus-Data.sql** - Creates the database, tables, and populates initial character/identity data
+2. **User-Table.sql** - Creates the users table
+3. **Team-table.sql** - Creates the teams table
+4. **User-Likes-Table.sql** - Creates the user_likes table
+5. **User-Collection-Table.sql** - Creates the user_collection table
+
+### How to Run SQL Files
+
+- In DBeaver, setup the _Database Configuration_ header.
+- Copy and paste each .sql file in the order of _Order of Files_ header.
+
+## What Now?
+
+- Once the SQL is setup then proceed to the readme.md of the actual project.

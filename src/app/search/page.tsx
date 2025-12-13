@@ -338,10 +338,10 @@ export default function SearchPage() {
         {filteredItems.length === 0 && (
           <div className="text-center py-12">
             <div className="text-6xl mb-4">🔍</div>
-            <h3 className="text-xl font-bold text-nero mb-2">
+            <h3 className="text-xl font-bold text-ripe-lemon mb-2">
               No Results Found
             </h3>
-            <p className="text-gray-600 mb-4">
+            <p className="text-accent-text mb-4">
               Try adjusting your search terms or filters
             </p>
             <button onClick={clearFilters} className="limbus-button">

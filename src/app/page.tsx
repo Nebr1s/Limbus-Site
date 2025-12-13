@@ -44,7 +44,7 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-accent">
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-ripe-lemon">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-bold text-center text-nero mb-12">
             What Can You Do?
