@@ -1935,7 +1935,7 @@ INSERT INTO `identity` (
   `blunt`, `slash`, `pierce`,
   `speed_min`, `speed_max`
 ) VALUES (
-  @sinner_id, @type_id, 2,
+  @sinner_id, @type_id, 3,
   'District 20 Yurodivy',
   'https://limbuscompany.wiki.gg/images/District_20_Yurodivy_Hong_Lu_Full.png?7b50c0=&format=original',
   'https://limbuscompany.wiki.gg/images/District_20_Yurodivy_Hong_Lu_Full.png?7b50c0=&format=original',

@@ -85,7 +85,7 @@ export default function SearchPage() {
                   type: "ID" as const,
                   rarity: rarity,
                   typing: (identity.typing as string) || "Slash",
-                  sinner: (identity.sinnerName as string) || "Unknown",
+                  sinner: ((identity.sinnerName as string) || "Unknown").trim(),
                   specialty: (identity.specialty as string) || "None",
                   imagePath: identity.imagePath as string,
                 };
@@ -104,7 +104,7 @@ export default function SearchPage() {
               type: "EGO" as const,
               rarity: (ego.rarity as string) || "00", // Default rarity
               typing: (ego.typing as string) || "Slash",
-              sinner: (ego.sinnerName as string) || "Unknown",
+              sinner: ((ego.sinnerName as string) || "Unknown").trim(),
               specialty: (ego.specialty as string) || "None",
               imagePath: ego.imagePath as string,
             })
@@ -140,7 +140,7 @@ export default function SearchPage() {
       const matchesRarity =
         selectedRarity === "All" || item.rarity === selectedRarity;
       const matchesSinner =
-        selectedSinner === "All" || item.sinner === selectedSinner;
+        selectedSinner === "All" || item.sinner.trim().toLowerCase() === selectedSinner.trim().toLowerCase();
 
       return (
         matchesSearch &&
