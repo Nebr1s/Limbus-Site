@@ -153,7 +153,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-start justify-center p-4 pt-8 md:pt-12">
+    <div className="min-h-screen flex items-start justify-center p-4 pt-8 md:pt-12">
       <div className={`limbus-card p-6 md:p-8 w-full ${isLogin ? 'max-w-md' : 'max-w-2xl'}`}>
         <div className="text-center mb-4 md:mb-6">
           <h1 className={`font-bold text-ripe-lemon mb-1 md:mb-2 ${isLogin ? 'text-3xl' : 'text-2xl md:text-3xl'}`}>

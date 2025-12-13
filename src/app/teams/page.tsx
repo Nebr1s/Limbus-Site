@@ -396,7 +396,7 @@ export default function TeamsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="text-2xl font-bold text-ripe-lemon mb-4">Loading...</div>
         </div>
@@ -406,7 +406,7 @@ export default function TeamsPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-gray-100">
+      <div className="min-h-screen">
         <div className="max-w-7xl mx-auto p-4 md:p-4 lg:p-6 flex flex-col">
           <div className="mb-4 md:mb-6">
             <h1 className="text-2xl md:text-3xl font-bold text-nero mb-2 text-center">
@@ -438,14 +438,14 @@ export default function TeamsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen">
       <div className="max-w-7xl mx-auto p-4 md:p-4 lg:p-6 flex flex-col">
         {/* Header - always visible */}
         <div className="mb-4 md:mb-6">
-          <h1 className="text-2xl md:text-3xl font-bold text-nero mb-2 text-center">
+          <h1 className="text-2xl md:text-3xl font-bold text-ripe-lemon mb-2 text-center">
             Teams
           </h1>
-          <p className="text-sm md:text-base text-gray-600 text-center">
+          <p className="text-sm md:text-base text-accent-text text-center">
             Build and manage your character teams
           </p>
         </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 
@@ -51,13 +52,14 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-ripe-lemon rounded-full flex items-center justify-center">
-              <span className="text-nero font-bold text-lg">L</span>
-            </div>
-            <span className="text-ripe-lemon font-bold text-xl hidden sm:block">
-              Limbus Database
-            </span>
+          <Link href="/" className="flex items-center">
+            <Image
+              src="/images/LCB.png"
+              alt="Limbus Database Logo"
+              width={48}
+              height={48}
+              className="h-12 w-auto object-contain"
+            />
           </Link>
 
           {/* Desktop Navigation */}

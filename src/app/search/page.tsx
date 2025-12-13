@@ -164,7 +164,7 @@ export default function SearchPage() {
   // Loading state
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100">
+      <div className="min-h-screen">
         <div className="max-w-7xl mx-auto p-4">
           <div className="limbus-card p-6">
             <h1 className="text-3xl font-bold text-nero mb-2">ID/EGO Search</h1>
@@ -183,7 +183,7 @@ export default function SearchPage() {
   // Error state
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-100">
+      <div className="min-h-screen">
         <div className="max-w-7xl mx-auto p-4">
           <div className="limbus-card p-6">
             <h1 className="text-3xl font-bold text-nero mb-2">ID/EGO Search</h1>
@@ -200,12 +200,12 @@ export default function SearchPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen">
       <div className="max-w-7xl mx-auto p-4">
         {/* Header */}
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-nero mb-2">ID/EGO Search</h1>
-          <p className="text-gray-600">
+          <h1 className="text-3xl font-bold text-ripe-lemon mb-2 text-center">ID/EGO Search</h1>
+          <p className="text-accent-text text-center">
             Find the perfect identities and EGOs for your team
           </p>
         </div>

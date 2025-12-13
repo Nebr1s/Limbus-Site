@@ -302,7 +302,7 @@ export default function CharacterPage() {
   // Loading state
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-ripe-lemon mx-auto mb-4"></div>
           <p className="text-gray-600">Loading character data...</p>
@@ -314,7 +314,7 @@ export default function CharacterPage() {
   // Error state
   if (error || !character) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-nero mb-4">
             Character Not Found
@@ -329,7 +329,7 @@ export default function CharacterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 relative">
+    <div className="min-h-screen relative">
       {/* Back Button - Only visible when scrolled */}
       {showBackButton && (
         <div className="fixed top-4 left-4 z-30 transition-opacity duration-300">

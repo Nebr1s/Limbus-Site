@@ -137,10 +137,10 @@ export default function CollectionPage() {
   // Loading state
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-ripe-lemon mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading your collection...</p>
+          <p className="text-accent-text">Loading your collection...</p>
         </div>
       </div>
     );
@@ -149,7 +149,7 @@ export default function CollectionPage() {
   // Not logged in
   if (!user) {
     return (
-      <div className="min-h-screen bg-gray-100">
+      <div className="min-h-screen">
         <div className="max-w-7xl mx-auto p-4 md:p-4 lg:p-6 flex flex-col">
           <div className="mb-4 md:mb-6">
             <h1 className="text-2xl md:text-3xl font-bold text-nero mb-2 text-center">
@@ -183,7 +183,7 @@ export default function CollectionPage() {
   // Error state
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-100">
+      <div className="min-h-screen">
         <div className="max-w-7xl mx-auto p-4 md:p-4 lg:p-6">
           <div className="limbus-card p-8 text-center">
             <h2 className="text-2xl font-bold text-ripe-lemon mb-4">
@@ -200,14 +200,14 @@ export default function CollectionPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen">
       <div className="max-w-7xl mx-auto p-4 md:p-4 lg:p-6">
         {/* Header */}
         <div className="mb-4 md:mb-6">
-          <h1 className="text-2xl md:text-3xl font-bold text-nero mb-2 text-center">
+          <h1 className="text-2xl md:text-3xl font-bold text-ripe-lemon mb-2 text-center">
             📦 Collection
           </h1>
-          <p className="text-sm md:text-base text-gray-600 text-center">
+          <p className="text-sm md:text-base text-accent-text text-center">
             Your owned characters and EGOs ({ownedCount} items)
           </p>
         </div>
@@ -216,7 +216,7 @@ export default function CollectionPage() {
         <div className="limbus-card p-4 mb-6">
           <div className="text-center">
             <div className="text-3xl font-bold text-green-500">{ownedCount}</div>
-            <div className="text-sm text-gray-400">Owned Items</div>
+            <div className="text-sm text-accent-text">Owned Items</div>
           </div>
         </div>
 

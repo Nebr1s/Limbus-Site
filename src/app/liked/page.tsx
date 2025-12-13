@@ -124,10 +124,10 @@ export default function LikedPage() {
   // Loading state
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-ripe-lemon mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading your favorites...</p>
+          <p className="text-accent-text">Loading your favorites...</p>
         </div>
       </div>
     );
@@ -136,13 +136,13 @@ export default function LikedPage() {
   // Not logged in
   if (!user) {
     return (
-      <div className="min-h-screen bg-gray-100">
+      <div className="min-h-screen">
         <div className="max-w-7xl mx-auto p-4 md:p-4 lg:p-6 flex flex-col">
           <div className="mb-4 md:mb-6">
-            <h1 className="text-2xl md:text-3xl font-bold text-nero mb-2 text-center">
+            <h1 className="text-2xl md:text-3xl font-bold text-ripe-lemon mb-2 text-center">
               Liked Items
             </h1>
-            <p className="text-sm md:text-base text-gray-600 text-center">
+            <p className="text-sm md:text-base text-accent-text text-center">
               Your favorite characters and EGOs
             </p>
           </div>
@@ -150,7 +150,7 @@ export default function LikedPage() {
             <h2 className="text-2xl font-bold text-ripe-lemon mb-4">
               Login Required
             </h2>
-            <p className="text-gray-400 mb-6">
+            <p className="text-accent-text mb-6">
               You need to be logged in to view your liked items.
             </p>
             <div className="flex gap-4 justify-center">
@@ -170,13 +170,13 @@ export default function LikedPage() {
   // Error state
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-100">
+      <div className="min-h-screen">
         <div className="max-w-7xl mx-auto p-4 md:p-4 lg:p-6">
           <div className="limbus-card p-8 text-center">
             <h2 className="text-2xl font-bold text-ripe-lemon mb-4">
               Error Loading Liked Items
             </h2>
-            <p className="text-gray-400 mb-6">{error}</p>
+            <p className="text-accent-text mb-6">{error}</p>
             <Link href="/" className="limbus-button">
               Back to Home
             </Link>
@@ -187,16 +187,24 @@ export default function LikedPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen">
       <div className="max-w-7xl mx-auto p-4 md:p-4 lg:p-6">
         {/* Header */}
         <div className="mb-4 md:mb-6">
-          <h1 className="text-2xl md:text-3xl font-bold text-nero mb-2 text-center">
+          <h1 className="text-2xl md:text-3xl font-bold text-ripe-lemon mb-2 text-center">
             ❤️ Liked Items
           </h1>
-          <p className="text-sm md:text-base text-gray-600 text-center">
+          <p className="text-sm md:text-base text-accent-text text-center">
             Your favorite characters and EGOs ({likedItems.length} items)
           </p>
+        </div>
+
+        {/* Statistics */}
+        <div className="limbus-card p-4 mb-6">
+          <div className="text-center">
+            <div className="text-3xl font-bold text-green-500">{likedItems.length}</div>
+            <div className="text-sm text-accent-text">Liked Items</div>
+          </div>
         </div>
 
         {/* Results Grid */}

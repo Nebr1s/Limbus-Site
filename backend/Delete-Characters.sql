@@ -56,7 +56,7 @@ SELECT
     i.identity_id as id,
     i.identity_name as name
 FROM `identity` i
-WHERE i.identity_id = 74 
+WHERE i.identity_id = 78
 
 UNION ALL
 
@@ -65,7 +65,7 @@ SELECT
     sk.skill_id as id,
     sk.skill_name as name
 FROM `skill` sk
-WHERE sk.identity_id = 74
+WHERE sk.identity_id = 78
 
 UNION ALL
 
@@ -74,7 +74,7 @@ SELECT
     st.status_id as id,
     st.status_name as name
 FROM `status` st
-WHERE st.identity_id = 74
+WHERE st.identity_id = 78
 
 UNION ALL
 
@@ -83,7 +83,7 @@ SELECT
     p.passive_id as id,
     p.pass_name as name
 FROM `passive` p
-WHERE p.identity_id = 74
+WHERE p.identity_id = 78
 
 UNION ALL
 
@@ -92,7 +92,7 @@ SELECT
     ul.id as id,
     CONCAT('User ', ul.user_id) as name
 FROM `user_likes` ul
-WHERE ul.identity_id = 74
+WHERE ul.identity_id = 78
 
 UNION ALL
 
@@ -101,7 +101,7 @@ SELECT
     uc.id as id,
     CONCAT('User ', uc.user_id, ' - ', IF(uc.owned, 'Owned', 'Unowned')) as name
 FROM `user_collection` uc
-WHERE uc.identity_id = 74;
+WHERE uc.identity_id = 78;
 
 START TRANSACTION;
 
@@ -115,12 +115,12 @@ SELECT
 FROM `identity` i
 JOIN `sinners` s ON i.sinner_id = s.sinner_id
 LEFT JOIN `skill` sk ON i.identity_id = sk.identity_id
-WHERE i.identity_id = 74
+WHERE i.identity_id = 78
 GROUP BY i.identity_id, i.identity_name, s.sinner_name, i.rarity;
 
 -- Delete the identities
 DELETE FROM `identity` 
-WHERE identity_id = 74;
+WHERE identity_id = 78;
 
 -- Verify deletion (should return 0 rows)
 SELECT 
@@ -129,7 +129,7 @@ SELECT
     s.sinner_name
 FROM `identity` i
 JOIN `sinners` s ON i.sinner_id = s.sinner_id
-WHERE i.identity_id = 74;
+WHERE i.identity_id = 78;
 
 -- If everything looks good, commit. Otherwise, rollback.
 COMMIT;

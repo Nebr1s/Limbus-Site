@@ -2429,7 +2429,7 @@ INSERT INTO `identity` (
   `speed_min`, `speed_max`
 ) VALUES (
   @sinner_id, @type_id, 3,
-  'Seven Association South Section 6 Director',
+  'Seven Assoc. South Section 6 Director',
   'https://limbuscompany.wiki.gg/images/Seven_Assoc._South_Section_6_Director_Outis_Full.png?171270=&format=original',
   'https://limbuscompany.wiki.gg/images/Seven_Assoc._South_Section_6_Director_Outis_Full.png?171270=&format=original',
   'https://limbuscompany.wiki.gg/images/Seven_Assoc._South_Section_6_Director_Outis_Full_Uptied.png?94753d=&format=original',
@@ -2438,6 +2438,441 @@ INSERT INTO `identity` (
   1.0,   -- Pierce resistance
   5,     -- Speed min
   8      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Outis' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('T Corp.');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'T Corp.' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 2,
+  'T Corp. Class 3 VDCU Staff',
+  'https://limbuscompany.wiki.gg/images/T_Corp._Class_3_VDCU_Staff_Outis_Full.png?bf7506=&format=original',
+  'https://limbuscompany.wiki.gg/images/T_Corp._Class_3_VDCU_Staff_Outis_Full.png?bf7506=&format=original',
+  'https://limbuscompany.wiki.gg/images/T_Corp._Class_3_VDCU_Staff_Outis_Full_Uptied.png?998e4c=&format=original',
+  0.5,   -- Blunt resistance
+  1.0,   -- Slash resistance
+  1.5,   -- Pierce resistance
+  4,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Outis' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Wuthering Heights');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Wuthering Heights' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'Wuthering Heights Chief Butler',
+  'https://limbuscompany.wiki.gg/images/Wuthering_Heights_Chief_Butler_Outis_Full.png?2262bd=&format=original',
+  'https://limbuscompany.wiki.gg/images/Wuthering_Heights_Chief_Butler_Outis_Full.png?2262bd=&format=original',
+  'https://limbuscompany.wiki.gg/images/Wuthering_Heights_Chief_Butler_Outis_Full_Uptied.png?395c45=&format=original',
+  1.5,   -- Blunt resistance
+  1.0,   -- Slash resistance
+  1.5,   -- Pierce resistance
+  3,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Outis' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('W Corp.');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'W Corp.' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'W Corp. L3 Cleanup Captain',
+  'https://limbuscompany.wiki.gg/images/W_Corp._L3_Cleanup_Captain_Outis_Full.png?cf0bb5=&format=original',
+  'https://limbuscompany.wiki.gg/images/W_Corp._L3_Cleanup_Captain_Outis_Full.png?cf0bb5=&format=original',
+  'https://limbuscompany.wiki.gg/images/W_Corp._L3_Cleanup_Captain_Outis_Full_Uptied.png?62a8bf=&format=original',
+  1.0,   -- Blunt resistance
+  0.5,   -- Slash resistance
+  1.5,   -- Pierce resistance
+  3,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Sinclair' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Dawn Office');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Dawn Office' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 2,
+  'Dawn Office Fixer',
+  'https://limbuscompany.wiki.gg/images/Dawn_Office_Fixer_Sinclair_Full.png?4a318d=&format=original',
+  'https://limbuscompany.wiki.gg/images/Dawn_Office_Fixer_Sinclair_Full.png?4a318d=&format=original',
+  'https://limbuscompany.wiki.gg/images/Dawn_Office_Fixer_Sinclair_Full_Uptied.png?71f4ac=&format=original',
+  1.5,   -- Blunt resistance
+  0.5,   -- Slash resistance
+  1.0,   -- Pierce resistance
+  3,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Ishmael' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Kurokumo Clan');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Kurokumo Clan' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 2,
+  'Kurokumo Clan Captain',
+  'https://limbuscompany.wiki.gg/images/Kurokumo_Clan_Captain_Ishmael_Full.png?760fc8=&format=original',
+  'https://limbuscompany.wiki.gg/images/Kurokumo_Clan_Captain_Ishmael_Full.png?760fc8=&format=original',
+  'https://limbuscompany.wiki.gg/images/Kurokumo_Clan_Captain_Ishmael_Full_Uptied.png?dc9796=&format=original',
+  1.5,   -- Blunt resistance
+  0.5,   -- Slash resistance
+  1.0,   -- Pierce resistance
+  4,     -- Speed min
+  6      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Hong Lu' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Full-Stop Office');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Full-Stop Office' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 2,
+  'Full-Stop Office Rep',
+  'https://limbuscompany.wiki.gg/images/Full-Stop_Office_Rep_Hong_Lu_Full.png?a8118f=&format=original',
+  'https://limbuscompany.wiki.gg/images/Full-Stop_Office_Rep_Hong_Lu_Full.png?a8118f=&format=original',
+  'https://limbuscompany.wiki.gg/images/Full-Stop_Office_Rep_Hong_Lu_Full_Uptied.png?7cf182=&format=original',
+  1.5,   -- Blunt resistance
+  0.5,   -- Slash resistance
+  1.0,   -- Pierce resistance
+  3,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Faust' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('The One Who Grips');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'The One Who Grips' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'The One Who Grips',
+  'https://limbuscompany.wiki.gg/images/The_One_Who_Grips_Faust_Full.png?42e907=&format=original',
+  'https://limbuscompany.wiki.gg/images/The_One_Who_Grips_Faust_Full.png?42e907=&format=original',
+  'https://limbuscompany.wiki.gg/images/The_One_Who_Grips_Faust_Full_Uptied.png?b505cf=&format=original',
+  0.5,   -- Blunt resistance
+  1.5,   -- Slash resistance
+  1.0,   -- Pierce resistance
+  4,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Faust' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Seven Association');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Seven Association' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 2,
+  'Seven Assoc. South Section 4',
+  'https://limbuscompany.wiki.gg/images/Seven_Assoc._South_Section_4_Faust_Full.png?71a402=&format=original',
+  'https://limbuscompany.wiki.gg/images/Seven_Assoc._South_Section_4_Faust_Full.png?71a402=&format=original',
+  'https://limbuscompany.wiki.gg/images/Seven_Assoc._South_Section_4_Faust_Full_Uptied.png?bc6c1f=&format=original',
+  1.5,   -- Blunt resistance
+  1.0,   -- Slash resistance
+  0.5,   -- Pierce resistance
+  4,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Gregor' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Night Awls');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Night Awls' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 2,
+  'Night Awls Capitano',
+  'https://limbuscompany.wiki.gg/images/Night_Awls_Capitano_Gregor_Full.png?7e7e52=&format=original',
+  'https://limbuscompany.wiki.gg/images/Night_Awls_Capitano_Gregor_Full.png?7e7e52=&format=original',
+  'https://limbuscompany.wiki.gg/images/Night_Awls_Capitano_Gregor_Full_Uptied.png?d3a7a4=&format=original',
+  1.5,   -- Blunt resistance
+  1.0,   -- Slash resistance
+  0.5,   -- Pierce resistance
+  3,     -- Speed min
+  6      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Gregor' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Edgar Family');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Edgar Family' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'Edgar Family Heir',
+  'https://limbuscompany.wiki.gg/images/Edgar_Family_Heir_Gregor_Full.png?79528e=&format=original',
+  'https://limbuscompany.wiki.gg/images/Edgar_Family_Heir_Gregor_Full.png?79528e=&format=original',
+  'https://limbuscompany.wiki.gg/images/Edgar_Family_Heir_Gregor_Full_Uptied.png?fdbc92=&format=original',
+  0.5,   -- Blunt resistance
+  1.0,   -- Slash resistance
+  1.5,   -- Pierce resistance
+  3,     -- Speed min
+  8      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Gregor' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Firefist Office');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Firefist Office' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 2,
+  'Firefist Office Survivor',
+  'https://limbuscompany.wiki.gg/images/Firefist_Office_Survivor_Gregor_Full.png?fa255d=&format=original',
+  'https://limbuscompany.wiki.gg/images/Firefist_Office_Survivor_Gregor_Full.png?fa255d=&format=original',
+  'https://limbuscompany.wiki.gg/images/Firefist_Office_Survivor_Gregor_Full_Uptied.png?ba58d8=&format=original',
+  1.0,   -- Blunt resistance
+  0.5,   -- Slash resistance
+  1.5,   -- Pierce resistance
+  4,     -- Speed min
+  6      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Sinclair' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('The Thumb');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'The Thumb' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 1,
+  'The Thumb East Soldato II',
+  'https://limbuscompany.wiki.gg/images/The_Thumb_East_Soldato_II_Sinclair_Full.png?4125fb=&format=original',
+  'https://limbuscompany.wiki.gg/images/The_Thumb_East_Soldato_II_Sinclair_Full.png?4125fb=&format=original',
+  'https://limbuscompany.wiki.gg/images/The_Thumb_East_Soldato_II_Sinclair_Full_Uptied.png?73d5bd=&format=original',
+  1.0,   -- Blunt resistance
+  1.5,   -- Slash resistance
+  0.5,   -- Pierce resistance
+  4,     -- Speed min
+  6      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Ishmael' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Zwei Association');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Zwei Association' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 2,
+  'Zwei Assoc. West Section 3',
+  'https://limbuscompany.wiki.gg/images/Zwei_Assoc._West_Section_3_Ishmael_Full.png?8c264c=&format=original',
+  'https://limbuscompany.wiki.gg/images/Zwei_Assoc._West_Section_3_Ishmael_Full.png?8c264c=&format=original',
+  'https://limbuscompany.wiki.gg/images/Zwei_Assoc._West_Section_3_Ishmael_Full_Uptied.png?b771b5=&format=original',
+  0.5,   -- Blunt resistance
+  1.0,   -- Slash resistance
+  1.5,   -- Pierce resistance
+  4,     -- Speed min
+  6      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Don Quixote' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('T Corp.');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'T Corp.' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 2,
+  'T Corp. Class 3 Collection Staff',
+  'https://limbuscompany.wiki.gg/images/T_Corp._Class_3_Collection_Staff_Don_Quixote_Full.png?1c470c=&format=original',
+  'https://limbuscompany.wiki.gg/images/T_Corp._Class_3_Collection_Staff_Don_Quixote_Full.png?1c470c=&format=original',
+  'https://limbuscompany.wiki.gg/images/T_Corp._Class_3_Collection_Staff_Don_Quixote_Full_Uptied.png?4633f6=&format=original',
+  0.5,   -- Blunt resistance
+  1.0,   -- Slash resistance
+  1.5,   -- Pierce resistance
+  4,     -- Speed min
+  7      -- Speed max
+);
+SET @identity_id = LAST_INSERT_ID();
+
+COMMIT;
+
+START TRANSACTION;
+
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Yi Sang' LIMIT 1);
+
+INSERT IGNORE INTO `id_type` (`type_name`)
+VALUES ('Effloresced E.G.O.');
+SET @type_id = (SELECT type_id FROM `id_type` WHERE `type_name` = 'Effloresced E.G.O.' LIMIT 1);
+
+INSERT INTO `identity` (
+  `sinner_id`, `type_id`, `rarity`, `identity_name`,
+  `pfp`, `img1`, `img2`,
+  `blunt`, `slash`, `pierce`,
+  `speed_min`, `speed_max`
+) VALUES (
+  @sinner_id, @type_id, 3,
+  'Effloresced E.G.O::Spicebush',
+  'https://limbuscompany.wiki.gg/images/Effloresced_E.G.O_Spicebush_Yi_Sang_Full.png?6c7ced=&format=original',
+  'https://limbuscompany.wiki.gg/images/Effloresced_E.G.O_Spicebush_Yi_Sang_Full.png?6c7ced=&format=original',
+  'https://limbuscompany.wiki.gg/images/Effloresced_E.G.O_Spicebush_Yi_Sang_Full_Uptied.png?ae82fa=&format=original',
+  1.5,   -- Blunt resistance
+  1.0,   -- Slash resistance
+  0.5,   -- Pierce resistance
+  3,     -- Speed min
+  7      -- Speed max
 );
 SET @identity_id = LAST_INSERT_ID();
 

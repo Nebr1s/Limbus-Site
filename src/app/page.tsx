@@ -1,19 +1,26 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-200">
+    <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto text-center">
           <div className="mb-8">
-            <div className="inline-flex items-center justify-center w-20 h-20 bg-ripe-lemon rounded-full mb-6">
-              <span className="text-nero font-bold text-3xl">L</span>
+            <div className="inline-flex items-center justify-center mb-6">
+              <Image
+                src="/images/favicon.png"
+                alt="Limbus Database Logo"
+                width={150}
+                height={150}
+                className="w-32 h-32"
+              />
             </div>
-            <h1 className="text-4xl sm:text-6xl font-bold text-nero mb-6">
-              Limbus Database
+            <h1 className="text-4xl sm:text-6xl font-bold mb-6 text-ripe-lemon">
+              Limbus Company Database
             </h1>
-            <p className="text-xl sm:text-2xl text-gray-700 mb-8 max-w-3xl mx-auto">
+            <p className="text-xl sm:text-2xl text-accent-text mb-8 max-w-3xl mx-auto">
               Your comprehensive guide to Limbus Company characters, teams, and identities. 
               Build the perfect team and discover powerful ID/EGO combinations.
             </p>
@@ -37,18 +44,18 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-accent">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-bold text-center text-nero mb-12">
-            What You Can Do
+            What Can You Do?
           </h2>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Teams Feature */}
             <div className="limbus-card p-6 text-center">
               <div className="text-4xl mb-4">👥</div>
               <h3 className="text-xl font-bold text-ripe-lemon mb-4">Team Builder</h3>
-              <p className="text-gray-300 mb-6">
+              <p className="text-accent-text mb-6">
                 Create and manage your character teams with an interface inspired by the game&apos;s team selection screen.
               </p>
               <Link href="/teams" className="limbus-button">
@@ -60,23 +67,11 @@ export default function Home() {
             <div className="limbus-card p-6 text-center">
               <div className="text-4xl mb-4">🔍</div>
               <h3 className="text-xl font-bold text-ripe-lemon mb-4">ID/EGO Search</h3>
-              <p className="text-gray-300 mb-6">
+              <p className="text-accent-text mb-6">
                 Find the perfect identities and EGOs with advanced filtering and search capabilities.
               </p>
               <Link href="/search" className="limbus-button">
                 Start Searching
-              </Link>
-            </div>
-
-            {/* Database Feature */}
-            <div className="limbus-card p-6 text-center">
-              <div className="text-4xl mb-4">📊</div>
-              <h3 className="text-xl font-bold text-ripe-lemon mb-4">Comprehensive Database</h3>
-              <p className="text-gray-300 mb-6">
-                Access detailed information about characters, their abilities, and optimal team compositions.
-              </p>
-              <Link href="/search" className="limbus-button">
-                Explore Database
               </Link>
             </div>
           </div>
@@ -84,13 +79,13 @@ export default function Home() {
       </section>
 
       {/* Game Info Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8">
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-background">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold text-nero mb-8">
+          <h2 className="text-3xl sm:text-4xl font-bold text-ripe-lemon mb-8">
             About Limbus Company
           </h2>
           <div className="bg-gray-800 border-2 border-ripe-lemon rounded-lg p-8">
-            <p className="text-lg text-gray-300 leading-relaxed">
+            <p className="text-lg text-accent-text leading-relaxed">
               Limbus Company is a turn-based RPG where you lead a team of Sinners through the dangerous City. 
               Each character can equip different Identities (IDs) and EGOs to change their abilities and appearance. 
               This database helps you discover the best combinations and build powerful teams for your journey.
@@ -105,7 +100,7 @@ export default function Home() {
           <h2 className="text-3xl sm:text-4xl font-bold text-ripe-lemon mb-8">
             Ready to Build Your Team?
           </h2>
-          <p className="text-xl text-gray-300 mb-8">
+          <p className="text-xl text-accent-text mb-8">
             Start exploring characters and building the perfect team for your Limbus Company adventure.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
