@@ -2457,7 +2457,7 @@ INSERT INTO `identity` (
   `blunt`, `slash`, `pierce`,
   `speed_min`, `speed_max`
 ) VALUES (
-  @sinner_id, @type_id, 2,
+  @sinner_id, @type_id, 3,
   'T Corp. Class 3 VDCU Staff',
   'https://limbuscompany.wiki.gg/images/T_Corp._Class_3_VDCU_Staff_Outis_Full.png?bf7506=&format=original',
   'https://limbuscompany.wiki.gg/images/T_Corp._Class_3_VDCU_Staff_Outis_Full.png?bf7506=&format=original',
@@ -2544,7 +2544,7 @@ INSERT INTO `identity` (
   `blunt`, `slash`, `pierce`,
   `speed_min`, `speed_max`
 ) VALUES (
-  @sinner_id, @type_id, 2,
+  @sinner_id, @type_id, 3,
   'Dawn Office Fixer',
   'https://limbuscompany.wiki.gg/images/Dawn_Office_Fixer_Sinclair_Full.png?4a318d=&format=original',
   'https://limbuscompany.wiki.gg/images/Dawn_Office_Fixer_Sinclair_Full.png?4a318d=&format=original',
@@ -2573,7 +2573,7 @@ INSERT INTO `identity` (
   `blunt`, `slash`, `pierce`,
   `speed_min`, `speed_max`
 ) VALUES (
-  @sinner_id, @type_id, 2,
+  @sinner_id, @type_id, 3,
   'Kurokumo Clan Captain',
   'https://limbuscompany.wiki.gg/images/Kurokumo_Clan_Captain_Ishmael_Full.png?760fc8=&format=original',
   'https://limbuscompany.wiki.gg/images/Kurokumo_Clan_Captain_Ishmael_Full.png?760fc8=&format=original',
@@ -2602,7 +2602,7 @@ INSERT INTO `identity` (
   `blunt`, `slash`, `pierce`,
   `speed_min`, `speed_max`
 ) VALUES (
-  @sinner_id, @type_id, 2,
+  @sinner_id, @type_id, 3,
   'Full-Stop Office Rep',
   'https://limbuscompany.wiki.gg/images/Full-Stop_Office_Rep_Hong_Lu_Full.png?a8118f=&format=original',
   'https://limbuscompany.wiki.gg/images/Full-Stop_Office_Rep_Hong_Lu_Full.png?a8118f=&format=original',
@@ -2660,7 +2660,7 @@ INSERT INTO `identity` (
   `blunt`, `slash`, `pierce`,
   `speed_min`, `speed_max`
 ) VALUES (
-  @sinner_id, @type_id, 2,
+  @sinner_id, @type_id, 3,
   'Seven Assoc. South Section 4',
   'https://limbuscompany.wiki.gg/images/Seven_Assoc._South_Section_4_Faust_Full.png?71a402=&format=original',
   'https://limbuscompany.wiki.gg/images/Seven_Assoc._South_Section_4_Faust_Full.png?71a402=&format=original',
@@ -2689,7 +2689,7 @@ INSERT INTO `identity` (
   `blunt`, `slash`, `pierce`,
   `speed_min`, `speed_max`
 ) VALUES (
-  @sinner_id, @type_id, 2,
+  @sinner_id, @type_id, 3,
   'Night Awls Capitano',
   'https://limbuscompany.wiki.gg/images/Night_Awls_Capitano_Gregor_Full.png?7e7e52=&format=original',
   'https://limbuscompany.wiki.gg/images/Night_Awls_Capitano_Gregor_Full.png?7e7e52=&format=original',
@@ -2747,7 +2747,7 @@ INSERT INTO `identity` (
   `blunt`, `slash`, `pierce`,
   `speed_min`, `speed_max`
 ) VALUES (
-  @sinner_id, @type_id, 2,
+  @sinner_id, @type_id, 3,
   'Firefist Office Survivor',
   'https://limbuscompany.wiki.gg/images/Firefist_Office_Survivor_Gregor_Full.png?fa255d=&format=original',
   'https://limbuscompany.wiki.gg/images/Firefist_Office_Survivor_Gregor_Full.png?fa255d=&format=original',
@@ -2776,7 +2776,7 @@ INSERT INTO `identity` (
   `blunt`, `slash`, `pierce`,
   `speed_min`, `speed_max`
 ) VALUES (
-  @sinner_id, @type_id, 1,
+  @sinner_id, @type_id, 3,
   'The Thumb East Soldato II',
   'https://limbuscompany.wiki.gg/images/The_Thumb_East_Soldato_II_Sinclair_Full.png?4125fb=&format=original',
   'https://limbuscompany.wiki.gg/images/The_Thumb_East_Soldato_II_Sinclair_Full.png?4125fb=&format=original',
@@ -2805,7 +2805,7 @@ INSERT INTO `identity` (
   `blunt`, `slash`, `pierce`,
   `speed_min`, `speed_max`
 ) VALUES (
-  @sinner_id, @type_id, 2,
+  @sinner_id, @type_id, 3,
   'Zwei Assoc. West Section 3',
   'https://limbuscompany.wiki.gg/images/Zwei_Assoc._West_Section_3_Ishmael_Full.png?8c264c=&format=original',
   'https://limbuscompany.wiki.gg/images/Zwei_Assoc._West_Section_3_Ishmael_Full.png?8c264c=&format=original',
@@ -2834,7 +2834,7 @@ INSERT INTO `identity` (
   `blunt`, `slash`, `pierce`,
   `speed_min`, `speed_max`
 ) VALUES (
-  @sinner_id, @type_id, 2,
+  @sinner_id, @type_id, 3,
   'T Corp. Class 3 Collection Staff',
   'https://limbuscompany.wiki.gg/images/T_Corp._Class_3_Collection_Staff_Don_Quixote_Full.png?1c470c=&format=original',
   'https://limbuscompany.wiki.gg/images/T_Corp._Class_3_Collection_Staff_Don_Quixote_Full.png?1c470c=&format=original',
