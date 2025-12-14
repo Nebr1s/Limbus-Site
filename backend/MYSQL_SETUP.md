@@ -55,10 +55,17 @@ Go to Docker Desktop to see it.
 ### Order of Files (Run in this exact order):
 
 1. **Limbus-Data.sql** - Creates the database, tables, and populates initial character/identity data
-2. **User-Table.sql** - Creates the users table
-3. **Team-table.sql** - Creates the teams table
-4. **User-Likes-Table.sql** - Creates the user_likes table
-5. **User-Collection-Table.sql** - Creates the user_collection table
+2. **EGO-Table.sql** - Creates table for EGO's and inserts EGO's into et table
+3. **User-Table.sql** - Creates the users table
+4. **Team-table.sql** - Creates the teams table
+5. **User-Likes-Table.sql** - Creates the user_likes table
+6. **User-Collection-Table.sql** - Creates the user_collection table
+
+### Additional Files
+
+1. **Delete-Character.sql** - Test SQL for troubleshooting duplicate ID/EGO, not needed to run
+2. **Query-User-Liked.sql** - Queries to see what each user has liked and how many ID/EGO they liked
+3. **Query-User-Teams.sql** - Queries to show all users with their teams
 
 ### How to Run SQL Files
 

@@ -409,10 +409,10 @@ export default function TeamsPage() {
       <div className="min-h-screen">
         <div className="max-w-7xl mx-auto p-4 md:p-4 lg:p-6 flex flex-col">
           <div className="mb-4 md:mb-6">
-            <h1 className="text-2xl md:text-3xl font-bold text-nero mb-2 text-center">
+            <h1 className="text-2xl md:text-3xl font-bold text-ripe-lemon mb-2 text-center">
               Teams
             </h1>
-            <p className="text-sm md:text-base text-gray-600 text-center">
+            <p className="text-sm md:text-base text-accent-text text-center">
               Build and manage your character teams
             </p>
           </div>
@@ -420,7 +420,7 @@ export default function TeamsPage() {
             <h2 className="text-2xl font-bold text-ripe-lemon mb-4">
               Login Required
             </h2>
-            <p className="text-gray-400 mb-6">
+            <p className="text-accent-text mb-6">
               You need to be logged in to save and manage your teams.
             </p>
             <div className="flex gap-4 justify-center">

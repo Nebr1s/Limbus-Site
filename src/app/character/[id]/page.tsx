@@ -425,7 +425,7 @@ export default function CharacterPage() {
             <div className="flex flex-col md:flex-row gap-4 items-center md:items-end justify-center md:justify-start">
               {/* Character Info Box - Smaller */}
               <div className="bg-black bg-opacity-70 rounded-lg p-2 md:p-4 max-w-xs w-full md:w-auto">
-                <h1 className="text-lg md:text-2xl font-bold text-ripe-lemon mb-0.5 md:mb-1 line-clamp-1">
+                <h1 className="text-lg md:text-2xl font-bold text-ripe-lemon mb-0.5 md:mb-1 break-words">
                   {character.identityName}
                 </h1>
                 <p className="text-sm md:text-lg text-white mb-1 md:mb-1 line-clamp-1">
@@ -479,7 +479,7 @@ export default function CharacterPage() {
             <div className="flex flex-col md:flex-row gap-4 items-center md:items-end justify-center md:justify-start">
               {/* Character Info Box - Smaller */}
               <div className="bg-black bg-opacity-70 rounded-lg p-2 md:p-4 max-w-xs w-full md:w-auto">
-                <h1 className="text-lg md:text-2xl font-bold text-ripe-lemon mb-0.5 md:mb-1 line-clamp-1">
+                <h1 className="text-lg md:text-2xl font-bold text-ripe-lemon mb-0.5 md:mb-1 break-words">
                   {character.identityName}
                 </h1>
                 <p className="text-sm md:text-lg text-white mb-1 md:mb-1 line-clamp-1">
