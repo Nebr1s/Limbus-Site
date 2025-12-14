@@ -144,5 +144,139 @@ INSERT INTO `ego` (
 );
 SET @ego_id = LAST_INSERT_ID();
 
+-- Dimension Shredder Yi Sang
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Yi Sang' LIMIT 1);
+
+INSERT INTO `ego` (
+  `sinner_id`, `rarity`, `ego_name`, `risk_level`,
+  `pfp`, `img1`, `img2`
+) VALUES (
+  @sinner_id, 3, 'Dimension Shredder', 'HE',
+  'https://limbuscompany.wiki.gg/images/Dimension_Shredder_Yi_Sang.png?e13554=&format=original',
+  'https://limbuscompany.wiki.gg/images/Dimension_Shredder_Yi_Sang.png?e13554=&format=original',
+  'https://limbuscompany.wiki.gg/images/Corrosion_Dimension_Shredder_Yi_Sang.png?88fb63=&format=original'
+);
+SET @ego_id = LAST_INSERT_ID();
+
+-- Fell Bullet Yi Sang
+INSERT INTO `ego` (
+  `sinner_id`, `rarity`, `ego_name`, `risk_level`,
+  `pfp`, `img1`, `img2`
+) VALUES (
+  @sinner_id, 3, 'Fell Bullet', 'HE',
+  'https://limbuscompany.wiki.gg/images/Fell_Bullet_Yi_Sang.png?cf7193=&format=original',
+  'https://limbuscompany.wiki.gg/images/Fell_Bullet_Yi_Sang.png?cf7193=&format=original',
+  'https://limbuscompany.wiki.gg/images/Corrosion_Fell_Bullet_Yi_Sang.png?af0d80=&format=original'
+);
+SET @ego_id = LAST_INSERT_ID();
+
+-- Asymmetrical Inertia Heathcliff
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Heathcliff' LIMIT 1);
+
+INSERT INTO `ego` (
+  `sinner_id`, `rarity`, `ego_name`, `risk_level`,
+  `pfp`, `img1`, `img2`
+) VALUES (
+  @sinner_id, 3, 'Asymmetrical Inertia', 'HE',
+  'https://limbuscompany.wiki.gg/images/Asymmetrical_Inertia_Heathcliff.png?be192e=&format=original',
+  'https://limbuscompany.wiki.gg/images/Asymmetrical_Inertia_Heathcliff.png?be192e=&format=original',
+  'https://limbuscompany.wiki.gg/images/Corrosion_Asymmetrical_Inertia_Heathcliff.png?33da70=&format=original'
+);
+SET @ego_id = LAST_INSERT_ID();
+
+-- Ya Śūnyatā Tad Rūpam Heathcliff
+INSERT INTO `ego` (
+  `sinner_id`, `rarity`, `ego_name`, `risk_level`,
+  `pfp`, `img1`, `img2`
+) VALUES (
+  @sinner_id, 3, 'Ya Śūnyatā Tad Rūpam', 'HE',
+  'https://limbuscompany.wiki.gg/images/Ya_Śūnyatā_Tad_Rūpam_Heathcliff.png?f8e3e7=&format=original',
+  'https://limbuscompany.wiki.gg/images/Ya_Śūnyatā_Tad_Rūpam_Heathcliff.png?f8e3e7=&format=original',
+  'https://limbuscompany.wiki.gg/images/Corrosion_Ya_Śūnyatā_Tad_Rūpam_Heathcliff.png?135921=&format=original'
+);
+SET @ego_id = LAST_INSERT_ID();
+
+-- Tidal Elegy Ishmael
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Ishmael' LIMIT 1);
+
+INSERT INTO `ego` (
+  `sinner_id`, `rarity`, `ego_name`, `risk_level`,
+  `pfp`, `img1`, `img2`
+) VALUES (
+  @sinner_id, 3, 'Tidal Elegy', 'HE',
+  'https://limbuscompany.wiki.gg/images/Tidal_Elegy_Ishmael.png?b9aa17=&format=original',
+  'https://limbuscompany.wiki.gg/images/Tidal_Elegy_Ishmael.png?b9aa17=&format=original',
+  'https://limbuscompany.wiki.gg/images/Corrosion_Tidal_Elegy_Ishmael.png?6b0c0c=&format=original'
+);
+SET @ego_id = LAST_INSERT_ID();
+
+-- Rime Shank Rodion
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Rodion' LIMIT 1);
+
+INSERT INTO `ego` (
+  `sinner_id`, `rarity`, `ego_name`, `risk_level`,
+  `pfp`, `img1`, `img2`
+) VALUES (
+  @sinner_id, 3, 'Rime Shank', 'TETH',
+  'https://limbuscompany.wiki.gg/images/Rime_Shank_Rodion.png?893c35=&format=original',
+  'https://limbuscompany.wiki.gg/images/Rime_Shank_Rodion.png?893c35=&format=original',
+  'https://limbuscompany.wiki.gg/images/Corrosion_Rime_Shank_Rodion.png?78c64f=&format=original'
+);
+SET @ego_id = LAST_INSERT_ID();
+
+-- Cavernous Wailing Sinclair
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Sinclair' LIMIT 1);
+
+INSERT INTO `ego` (
+  `sinner_id`, `rarity`, `ego_name`, `risk_level`,
+  `pfp`, `img1`, `img2`
+) VALUES (
+  @sinner_id, 3, 'Cavernous Wailing', 'ZAYIN',
+  'https://limbuscompany.wiki.gg/images/Cavernous_Wailing_Sinclair.png?9d1dc9=&format=original',
+  'https://limbuscompany.wiki.gg/images/Cavernous_Wailing_Sinclair.png?9d1dc9=&format=original',
+  'https://limbuscompany.wiki.gg/images/Corrosion_Cavernous_Wailing_Sinclair.png?dff816=&format=original'
+);
+SET @ego_id = LAST_INSERT_ID();
+
+-- Magic Bullet Outis
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Outis' LIMIT 1);
+
+INSERT INTO `ego` (
+  `sinner_id`, `rarity`, `ego_name`, `risk_level`,
+  `pfp`, `img1`, `img2`
+) VALUES (
+  @sinner_id, 3, 'Magic Bullet', 'HE',
+  'https://limbuscompany.wiki.gg/images/Magic_Bullet_Outis.png?25f443=&format=original',
+  'https://limbuscompany.wiki.gg/images/Magic_Bullet_Outis.png?25f443=&format=original',
+  'https://limbuscompany.wiki.gg/images/Corrosion_Magic_Bullet_Outis.png?fbce60=&format=original'
+);
+SET @ego_id = LAST_INSERT_ID();
+
+-- Unbrilliant Glory Gregor
+SET @sinner_id = (SELECT sinner_id FROM `sinners` WHERE `sinner_name` = 'Gregor' LIMIT 1);
+
+INSERT INTO `ego` (
+  `sinner_id`, `rarity`, `ego_name`, `risk_level`,
+  `pfp`, `img1`, `img2`
+) VALUES (
+  @sinner_id, 3, 'Unbrilliant Glory', 'WAW',
+  'https://limbuscompany.wiki.gg/images/Unbrilliant_Glory_Gregor.png?387bba=&format=original',
+  'https://limbuscompany.wiki.gg/images/Unbrilliant_Glory_Gregor.png?387bba=&format=original',
+  'https://limbuscompany.wiki.gg/images/Corrosion_Unbrilliant_Glory_Gregor.png?ffdd8e=&format=original'
+);
+SET @ego_id = LAST_INSERT_ID();
+
+-- Solemn Lament Gregor
+INSERT INTO `ego` (
+  `sinner_id`, `rarity`, `ego_name`, `risk_level`,
+  `pfp`, `img1`, `img2`
+) VALUES (
+  @sinner_id, 3, 'Solemn Lament', 'HE',
+  'https://limbuscompany.wiki.gg/images/Solemn_Lament_Gregor.png?70ce28=&format=original',
+  'https://limbuscompany.wiki.gg/images/Solemn_Lament_Gregor.png?70ce28=&format=original',
+  'https://limbuscompany.wiki.gg/images/Corrosion_Solemn_Lament_Gregor.png?96af23=&format=original'
+);
+SET @ego_id = LAST_INSERT_ID();
+
 COMMIT;
 
