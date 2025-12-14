@@ -89,13 +89,21 @@ export default function CharacterPage() {
           const ego = egoResponse.data as any;
           setItemType("ego");
           
+          // Determine which image to use initially (prefer img1 if available)
+          const initialImage = ego.img1 || ego.img2 || ego.pfp || ego.imagePath;
+          setUseImg1(!!ego.img1); // Start with img1 if it exists
+          
           setCharacter({
             id: ego.id,
             name: ego.sinnerName || "Unknown",
             identityName: ego.name,
             sinner: ego.sinnerName || "Unknown",
-            rarity: ego.rarity || "00",
-            imagePath: ego.imagePath,
+            rarity: ego.rarity || 2,
+            imagePath: initialImage,
+            img1: ego.img1,
+            img2: ego.img2,
+            pfp: ego.pfp,
+            riskLevel: ego.riskLevel,
           });
         } else {
           setError("Character not found");
@@ -118,7 +126,7 @@ export default function CharacterPage() {
       if (!user || !character || !itemType) return;
 
       try {
-        const itemIdField = itemType === "identity" ? "identity_id" : "egoskill_id";
+        const itemIdField = itemType === "identity" ? "identity_id" : "ego_id";
         
         // Check if liked
         const likesResponse = await fetch(`/api/likes?userId=${user.id}&${itemIdField}=${character.id}`);
@@ -154,7 +162,7 @@ export default function CharacterPage() {
     setIsLiked(newLikedState);
 
     try {
-      const itemIdField = itemType === "identity" ? "identity_id" : "egoskill_id";
+      const itemIdField = itemType === "identity" ? "identity_id" : "ego_id";
       const body: any = {
         user_id: user.id,
         [itemIdField]: character.id,
@@ -217,7 +225,7 @@ export default function CharacterPage() {
     setIsOwned(newOwnedState);
 
     try {
-      const itemIdField = itemType === "identity" ? "identity_id" : "egoskill_id";
+      const itemIdField = itemType === "identity" ? "identity_id" : "ego_id";
       const body: any = {
         user_id: user.id,
         [itemIdField]: character.id,
@@ -293,11 +301,13 @@ export default function CharacterPage() {
     }
   };
 
-  // Check if image toggle should be available (both img1 and img2 exist, and rarity is 2 or 3)
-  const canToggleImage = itemType === "identity" && 
-    character?.img1 && 
-    character?.img2 && 
-    (character.rarity === 2 || character.rarity === 3);
+  // Check if image toggle should be available (both img1 and img2 exist)
+  // For identities: rarity must be 2 or 3
+  // For EGOs: always allow toggle if both images exist
+  const canToggleImage = character?.img1 && character?.img2 && (
+    itemType === "ego" || 
+    (itemType === "identity" && (character.rarity === 2 || character.rarity === 3))
+  );
 
   // Loading state
   if (loading) {
@@ -343,24 +353,53 @@ export default function CharacterPage() {
       )}
 
       {/* Fullscreen Image Container */}
-      <div className="fixed inset-0 w-full h-full z-0">
+      <div className={`fixed inset-0 w-full h-full z-0 ${
+        itemType === "ego" 
+          ? "flex items-center justify-center p-4" 
+          : ""
+      }`}>
+        {/* Background image for EGOs only */}
+        {itemType === "ego" && (
+          <div 
+            className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: 'url(/images/Back.png)' }}
+          />
+        )}
         {character.imagePath ? (
+          itemType === "ego" ? (
+            <>
+              {/* Mobile: Smaller, centered image */}
+              <div className="relative w-full h-[100vh] md:h-full z-10">
+                <Image
+                  src={character.imagePath}
+                  alt={character.name}
+                  fill
+                  className="object-contain"
+                  priority
+                  unoptimized
+                />
+              </div>
+            </>
+          ) : (
             <Image
-            src={character.imagePath}
+              src={character.imagePath}
               alt={character.name}
               fill
               className="object-cover"
-            priority
-            unoptimized
+              priority
+              unoptimized
             />
+          )
         ) : (
           <div className="w-full h-full bg-gray-800 flex items-center justify-center">
             <span className="text-6xl">👤</span>
           </div>
         )}
-        {/* Dark overlay for text readability - matching card style */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
-            </div>
+        {/* Dark overlay for text readability - matching card style (for identities only) */}
+        {itemType !== "ego" && (
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
+        )}
+      </div>
 
       {/* Content Overlay */}
       <div className="relative z-10 min-h-screen flex flex-col justify-between p-4 md:p-8">
@@ -385,15 +424,24 @@ export default function CharacterPage() {
           {user ? (
             <div className="flex flex-col md:flex-row gap-4 items-center md:items-end justify-center md:justify-start">
               {/* Character Info Box - Smaller */}
-              <div className="bg-black bg-opacity-70 rounded-lg p-3 md:p-4 max-w-xs">
-                <h1 className="text-xl md:text-2xl font-bold text-ripe-lemon mb-1">
+              <div className="bg-black bg-opacity-70 rounded-lg p-2 md:p-4 max-w-xs w-full md:w-auto">
+                <h1 className="text-lg md:text-2xl font-bold text-ripe-lemon mb-0.5 md:mb-1 line-clamp-1">
                   {character.identityName}
                 </h1>
-                <p className="text-base md:text-lg text-white mb-1">
+                <p className="text-sm md:text-lg text-white mb-1 md:mb-1 line-clamp-1">
                   {character.name}
                 </p>
-                <div className="flex items-center gap-4 text-white">
-                  <span className="text-xs md:text-sm">Rarity: {mapRarityToDisplay(character.rarity)}</span>
+                <div className="flex flex-row md:flex-col gap-2 md:gap-2 text-white flex-wrap">
+                  <span className="text-xs md:text-sm whitespace-nowrap">Rarity: {mapRarityToDisplay(character.rarity)}</span>
+                  <div className="flex items-center gap-1 md:gap-2 text-xs md:text-sm whitespace-nowrap">
+                    <span>Type:</span>
+                    <span className="text-xs font-bold text-white">
+                      {itemType === "identity" ? "ID" : "E.G.O"}
+                    </span>
+                  </div>
+                  {itemType === "ego" && character.riskLevel && (
+                    <span className="text-xs md:text-sm whitespace-nowrap">Risk: {character.riskLevel}</span>
+                  )}
                 </div>
               </div>
 
@@ -430,15 +478,24 @@ export default function CharacterPage() {
           ) : (
             <div className="flex flex-col md:flex-row gap-4 items-center md:items-end justify-center md:justify-start">
               {/* Character Info Box - Smaller */}
-              <div className="bg-black bg-opacity-70 rounded-lg p-3 md:p-4 max-w-xs">
-                <h1 className="text-xl md:text-2xl font-bold text-ripe-lemon mb-1">
+              <div className="bg-black bg-opacity-70 rounded-lg p-2 md:p-4 max-w-xs w-full md:w-auto">
+                <h1 className="text-lg md:text-2xl font-bold text-ripe-lemon mb-0.5 md:mb-1 line-clamp-1">
                   {character.identityName}
                 </h1>
-                <p className="text-base md:text-lg text-white mb-1">
+                <p className="text-sm md:text-lg text-white mb-1 md:mb-1 line-clamp-1">
                   {character.name}
                 </p>
-                <div className="flex items-center gap-4 text-white">
-                  <span className="text-xs md:text-sm">Rarity: {mapRarityToDisplay(character.rarity)}</span>
+                <div className="flex flex-row md:flex-col gap-2 md:gap-2 text-white flex-wrap">
+                  <span className="text-xs md:text-sm whitespace-nowrap">Rarity: {mapRarityToDisplay(character.rarity)}</span>
+                  <div className="flex items-center gap-1 md:gap-2 text-xs md:text-sm whitespace-nowrap">
+                    <span>Type:</span>
+                    <span className="text-xs font-bold text-white">
+                      {itemType === "identity" ? "ID" : "E.G.O"}
+                    </span>
+                  </div>
+                  {itemType === "ego" && character.riskLevel && (
+                    <span className="text-xs md:text-sm whitespace-nowrap">Risk: {character.riskLevel}</span>
+                  )}
                 </div>
               </div>
 

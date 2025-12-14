@@ -89,9 +89,9 @@ export default function CollectionPage() {
                   updatedAt: collection.updated_at,
                 });
               }
-            } else if (collection.egoskill_id) {
+            } else if (collection.ego_id) {
               // Fetch EGO details
-              const egoResponse = await egoApi.getById(collection.egoskill_id);
+              const egoResponse = await egoApi.getById(collection.ego_id);
               if (egoResponse.success) {
                 const ego = egoResponse.data as any;
                 items.push({
@@ -224,10 +224,10 @@ export default function CollectionPage() {
         {ownedItems.length === 0 ? (
           <div className="limbus-card p-12 text-center">
             <div className="text-6xl mb-4">📦</div>
-            <h3 className="text-xl font-bold text-nero mb-2">
+            <h3 className="text-xl font-bold text-ripe-lemon mb-2">
               No Owned Items Yet
             </h3>
-            <p className="text-gray-400 mb-6">
+            <p className="text-accent-text mb-6">
               Start marking items as owned in your collection!
             </p>
             <Link href="/search" className="limbus-button">

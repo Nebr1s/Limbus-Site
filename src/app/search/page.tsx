@@ -47,6 +47,7 @@ export default function SearchPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedRarity, setSelectedRarity] = useState("All");
   const [selectedSinner, setSelectedSinner] = useState("All");
+  const [selectedType, setSelectedType] = useState("All");
 
   // State for database data
   const [allItems, setAllItems] = useState<DisplayItem[]>([]);
@@ -96,19 +97,24 @@ export default function SearchPage() {
         // Process EGOs
         if (egosResponse.success) {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          const egoItems: DisplayItem[] = (egosResponse.data as any[]).map(
+          const egoItems: DisplayItem[] = (egosResponse.data as any[])
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            (ego: any) => ({
-              id: ego.id as number,
-              name: ego.name as string,
-              type: "EGO" as const,
-              rarity: (ego.rarity as string) || "00", // Default rarity
-              typing: (ego.typing as string) || "Slash",
-              sinner: ((ego.sinnerName as string) || "Unknown").trim(),
-              specialty: (ego.specialty as string) || "None",
-              imagePath: ego.imagePath as string,
-            })
-          );
+            .map((ego: any) => {
+              // Convert database rarity (1, 2, 3) to display format ("0", "00", "000")
+              const rarityMap: Record<number, string> = { 1: "0", 2: "00", 3: "000" };
+              const rarity = rarityMap[ego.rarity as number] || "00";
+              
+              return {
+                id: ego.id as number,
+                name: ego.name as string,
+                type: "EGO" as const,
+                rarity: rarity,
+                typing: (ego.typing as string) || "Slash",
+                sinner: ((ego.sinnerName as string) || "Unknown").trim(),
+                specialty: (ego.specialty as string) || "None",
+                imagePath: ego.img1 || ego.imagePath || ego.pfp,
+              };
+            });
           items.push(...egoItems);
         }
 
@@ -141,11 +147,14 @@ export default function SearchPage() {
         selectedRarity === "All" || item.rarity === selectedRarity;
       const matchesSinner =
         selectedSinner === "All" || item.sinner.trim().toLowerCase() === selectedSinner.trim().toLowerCase();
+      const matchesType =
+        selectedType === "All" || item.type === selectedType;
 
       return (
         matchesSearch &&
         matchesRarity &&
-        matchesSinner
+        matchesSinner &&
+        matchesType
       );
     });
   }, [
@@ -153,12 +162,14 @@ export default function SearchPage() {
     searchTerm,
     selectedRarity,
     selectedSinner,
+    selectedType,
   ]);
 
   const clearFilters = () => {
     setSearchTerm("");
     setSelectedRarity("All");
     setSelectedSinner("All");
+    setSelectedType("All");
   };
 
   // Loading state
@@ -167,13 +178,13 @@ export default function SearchPage() {
       <div className="min-h-screen">
         <div className="max-w-7xl mx-auto p-4">
           <div className="limbus-card p-6">
-            <h1 className="text-3xl font-bold text-nero mb-2">ID/EGO Search</h1>
+            <h1 className="text-3xl font-bold text-accent-text mb-2">ID/EGO Search</h1>
             <div className="animate-pulse space-y-4">
               <div className="h-4 bg-gray-300 rounded w-3/4"></div>
               <div className="h-4 bg-gray-300 rounded w-1/2"></div>
               <div className="h-4 bg-gray-300 rounded w-2/3"></div>
             </div>
-            <p className="text-gray-400 mt-4">Loading data from database...</p>
+            <p className="text-gray-ripe-lemon mt-4">Loading data from database...</p>
           </div>
         </div>
       </div>
@@ -234,7 +245,23 @@ export default function SearchPage() {
           </div>
 
           {/* Filters */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+            <div>
+              <label htmlFor="filter-type" className="block text-sm font-semibold text-ripe-lemon mb-2">
+                Type
+              </label>
+              <select
+                id="filter-type"
+                value={selectedType}
+                onChange={(e) => setSelectedType(e.target.value)}
+                className="w-full limbus-input"
+              >
+                <option value="All">All Types</option>
+                <option value="ID">ID</option>
+                <option value="EGO">E.G.O</option>
+              </select>
+            </div>
+
             <div>
               <label htmlFor="filter-rarity" className="block text-sm font-semibold text-ripe-lemon mb-2">
                 Rarity
@@ -296,6 +323,17 @@ export default function SearchPage() {
               key={item.id}
               className="limbus-card p-0 overflow-hidden hover:scale-105 transition-transform duration-200 cursor-pointer relative h-64"
             >
+              {/* Type Badge - Top Right Corner */}
+              <div className="absolute top-2 right-2 z-10">
+                <span className={`px-2 py-1 rounded text-xs font-bold ${
+                  item.type === "ID" 
+                    ? "bg-blue-600 text-white" 
+                    : "bg-purple-600 text-white"
+                }`}>
+                  {item.type === "ID" ? "ID" : "E.G.O"}
+                </span>
+              </div>
+
               {/* Background Image */}
               {item.imagePath ? (
                 <Image

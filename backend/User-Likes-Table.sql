@@ -4,7 +4,7 @@ CREATE TABLE user_likes (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     user_id BIGINT UNSIGNED NOT NULL,
     identity_id INT UNSIGNED NULL,
-    egoskill_id INT UNSIGNED NULL,
+    ego_id INT UNSIGNED NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     PRIMARY KEY (id),
@@ -19,20 +19,22 @@ CREATE TABLE user_likes (
         FOREIGN KEY (identity_id) REFERENCES `identity`(`identity_id`)
         ON DELETE CASCADE,
     
-    -- Foreign key to egoskill table
-    CONSTRAINT fk_likes_egoskill
-        FOREIGN KEY (egoskill_id) REFERENCES `egoskill`(`egoskill_id`)
+    -- Foreign key to ego table
+    CONSTRAINT fk_likes_ego
+        FOREIGN KEY (ego_id) REFERENCES `ego`(`ego_id`)
         ON DELETE CASCADE,
 
-    -- Ensure exactly one of identity_id or egoskill_id is set
+    -- Ensure exactly one of identity_id or ego_id is set
     -- Note: CHECK constraints require MySQL 8.0.16+
     CONSTRAINT ck_likes_item_type 
-        CHECK ((identity_id IS NOT NULL AND egoskill_id IS NULL) OR 
-               (identity_id IS NULL AND egoskill_id IS NOT NULL)),
+        CHECK (
+            (identity_id IS NOT NULL AND ego_id IS NULL) OR 
+            (identity_id IS NULL AND ego_id IS NOT NULL)
+        ),
 
     -- Prevent duplicate likes (one like per user-item pair)
     UNIQUE KEY uq_user_likes_identity (user_id, identity_id),
-    UNIQUE KEY uq_user_likes_egoskill (user_id, egoskill_id)
+    UNIQUE KEY uq_user_likes_ego (user_id, ego_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 DELIMITER $$

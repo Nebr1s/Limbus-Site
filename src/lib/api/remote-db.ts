@@ -211,30 +211,33 @@ export const remoteIdentityApi = {
   },
 };
 
-// EGOs API (using egoskill table)
+// EGOs API (using ego table for EGO identities)
 export const remoteEgoApi = {
   getAll: async (filters?: any): Promise<ApiResponse<EGO[]>> => {
     try {
       let sql = `
         SELECT 
-          e.egoskill_id as id,
-          e.skill_name as name,
+          e.ego_id as id,
+          e.ego_name as name,
           e.sinner_id as sinnerId,
           s.sinner_name as sinnerName,
-          e.ego_class as riskLevel,
-          e.skill_type as typing,
-          e.skill_affinity as specialty,
-          e.sp_cost as sanityConsumption,
-          e.base_power,
-          e.coin_power,
-          e.coins as coinCount,
-          e.atkwgt as weight,
-          e.skill_description as description,
-          e.skill_image_url as imagePath,
-          e.ego_corrosion as corrosion,
-          e.negative,
-          '00' as rarity
-        FROM egoskill e
+          e.rarity,
+          e.pfp,
+          e.img1,
+          e.img2,
+          e.img1 as imagePath,
+          e.risk_level as riskLevel,
+          NULL as typing,
+          NULL as specialty,
+          NULL as sanityConsumption,
+          NULL as base_power,
+          NULL as coin_power,
+          NULL as coinCount,
+          NULL as weight,
+          NULL as description,
+          NULL as corrosion,
+          NULL as negative
+        FROM ego e
         JOIN sinners s ON e.sinner_id = s.sinner_id
         WHERE 1=1
       `;
@@ -245,11 +248,11 @@ export const remoteEgoApi = {
         params.push(filters.sinner);
       }
       if (filters?.search) {
-        sql += ` AND (e.skill_name LIKE ? OR s.sinner_name LIKE ?)`;
+        sql += ` AND (e.ego_name LIKE ? OR s.sinner_name LIKE ?)`;
         params.push(`%${filters.search}%`, `%${filters.search}%`);
       }
 
-      sql += ' ORDER BY e.skill_name';
+      sql += ' ORDER BY e.ego_name';
 
       const egos = await queryDatabase<EGO>(sql, params);
       return {
@@ -270,26 +273,29 @@ export const remoteEgoApi = {
     try {
       const egos = await queryDatabase<EGO>(`
         SELECT 
-          e.egoskill_id as id,
-          e.skill_name as name,
+          e.ego_id as id,
+          e.ego_name as name,
           e.sinner_id as sinnerId,
           s.sinner_name as sinnerName,
-          e.ego_class as riskLevel,
-          e.skill_type as typing,
-          e.skill_affinity as specialty,
-          e.sp_cost as sanityConsumption,
-          e.base_power,
-          e.coin_power,
-          e.coins as coinCount,
-          e.atkwgt as weight,
-          e.skill_description as description,
-          e.skill_image_url as imagePath,
-          e.ego_corrosion as corrosion,
-          e.negative,
-          '00' as rarity
-        FROM egoskill e
+          e.rarity,
+          e.pfp,
+          e.img1,
+          e.img2,
+          e.img1 as imagePath,
+          e.risk_level as riskLevel,
+          NULL as typing,
+          NULL as specialty,
+          NULL as sanityConsumption,
+          NULL as base_power,
+          NULL as coin_power,
+          NULL as coinCount,
+          NULL as weight,
+          NULL as description,
+          NULL as corrosion,
+          NULL as negative
+        FROM ego e
         JOIN sinners s ON e.sinner_id = s.sinner_id
-        WHERE e.egoskill_id = ?
+        WHERE e.ego_id = ?
       `, [id]);
       
       if (egos.length === 0) {
@@ -700,9 +706,9 @@ export const remoteLikesApi = {
         sql += ' AND identity_id = ?';
         params.push(filters.identity_id);
       }
-      if (filters?.egoskill_id) {
-        sql += ' AND egoskill_id = ?';
-        params.push(filters.egoskill_id);
+      if (filters?.ego_id) {
+        sql += ' AND ego_id = ?';
+        params.push(filters.ego_id);
       }
 
       sql += ' ORDER BY created_at DESC';
@@ -724,12 +730,12 @@ export const remoteLikesApi = {
 
   create: async (likeData: any): Promise<ApiResponse<any>> => {
     try {
-      const { user_id, identity_id, egoskill_id } = likeData;
+      const { user_id, identity_id, ego_id } = likeData;
 
       // Check if already liked
       const existing = await queryDatabase<any>(
-        'SELECT * FROM user_likes WHERE user_id = ? AND ((identity_id = ? AND identity_id IS NOT NULL) OR (egoskill_id = ? AND egoskill_id IS NOT NULL))',
-        [user_id, identity_id || null, egoskill_id || null]
+        'SELECT * FROM user_likes WHERE user_id = ? AND ((identity_id = ? AND identity_id IS NOT NULL) OR (ego_id = ? AND ego_id IS NOT NULL))',
+        [user_id, identity_id || null, ego_id || null]
       );
 
       if (existing.length > 0) {
@@ -741,8 +747,8 @@ export const remoteLikesApi = {
       }
 
       const [result] = await pool.execute(
-        'INSERT INTO user_likes (user_id, identity_id, egoskill_id) VALUES (?, ?, ?)',
-        [user_id, identity_id || null, egoskill_id || null]
+        'INSERT INTO user_likes (user_id, identity_id, ego_id) VALUES (?, ?, ?)',
+        [user_id, identity_id || null, ego_id || null]
       ) as any[];
 
       const [likes] = await pool.execute('SELECT * FROM user_likes WHERE id = ?', [result.insertId]) as any[];
@@ -763,11 +769,11 @@ export const remoteLikesApi = {
 
   delete: async (likeData: any): Promise<ApiResponse<void>> => {
     try {
-      const { user_id, identity_id, egoskill_id } = likeData;
+      const { user_id, identity_id, ego_id } = likeData;
 
       const [result] = await pool.execute(
-        'DELETE FROM user_likes WHERE user_id = ? AND ((identity_id = ? AND identity_id IS NOT NULL) OR (egoskill_id = ? AND egoskill_id IS NOT NULL))',
-        [user_id, identity_id || null, egoskill_id || null]
+        'DELETE FROM user_likes WHERE user_id = ? AND ((identity_id = ? AND identity_id IS NOT NULL) OR (ego_id = ? AND ego_id IS NOT NULL))',
+        [user_id, identity_id || null, ego_id || null]
       ) as any[];
 
       if (result.affectedRows === 0) {
@@ -808,9 +814,9 @@ export const remoteCollectionApi = {
         sql += ' AND identity_id = ?';
         params.push(filters.identity_id);
       }
-      if (filters?.egoskill_id) {
-        sql += ' AND egoskill_id = ?';
-        params.push(filters.egoskill_id);
+      if (filters?.ego_id) {
+        sql += ' AND ego_id = ?';
+        params.push(filters.ego_id);
       }
 
       sql += ' ORDER BY updated_at DESC';
@@ -832,12 +838,12 @@ export const remoteCollectionApi = {
 
   create: async (collectionData: any): Promise<ApiResponse<any>> => {
     try {
-      const { user_id, identity_id, egoskill_id, owned = true } = collectionData;
+      const { user_id, identity_id, ego_id, owned = true } = collectionData;
 
       // Check if already exists
       const existing = await queryDatabase<any>(
-        'SELECT * FROM user_collection WHERE user_id = ? AND ((identity_id = ? AND identity_id IS NOT NULL) OR (egoskill_id = ? AND egoskill_id IS NOT NULL))',
-        [user_id, identity_id || null, egoskill_id || null]
+        'SELECT * FROM user_collection WHERE user_id = ? AND ((identity_id = ? AND identity_id IS NOT NULL) OR (ego_id = ? AND ego_id IS NOT NULL))',
+        [user_id, identity_id || null, ego_id || null]
       );
 
       if (existing.length > 0) {
@@ -855,8 +861,8 @@ export const remoteCollectionApi = {
       }
 
       const [result] = await pool.execute(
-        'INSERT INTO user_collection (user_id, identity_id, egoskill_id, owned) VALUES (?, ?, ?, ?)',
-        [user_id, identity_id || null, egoskill_id || null, owned]
+        'INSERT INTO user_collection (user_id, identity_id, ego_id, owned) VALUES (?, ?, ?, ?)',
+        [user_id, identity_id || null, ego_id || null, owned]
       ) as any[];
 
       const [collection] = await pool.execute('SELECT * FROM user_collection WHERE id = ?', [result.insertId]) as any[];
@@ -877,11 +883,11 @@ export const remoteCollectionApi = {
 
   update: async (collectionData: any): Promise<ApiResponse<any>> => {
     try {
-      const { user_id, identity_id, egoskill_id, owned } = collectionData;
+      const { user_id, identity_id, ego_id, owned } = collectionData;
 
       const [result] = await pool.execute(
-        'UPDATE user_collection SET owned = ?, updated_at = NOW() WHERE user_id = ? AND ((identity_id = ? AND identity_id IS NOT NULL) OR (egoskill_id = ? AND egoskill_id IS NOT NULL))',
-        [owned, user_id, identity_id || null, egoskill_id || null]
+        'UPDATE user_collection SET owned = ?, updated_at = NOW() WHERE user_id = ? AND ((identity_id = ? AND identity_id IS NOT NULL) OR (ego_id = ? AND ego_id IS NOT NULL))',
+        [owned, user_id, identity_id || null, ego_id || null]
       ) as any[];
 
       if (result.affectedRows === 0) {
@@ -893,8 +899,8 @@ export const remoteCollectionApi = {
       }
 
       const [collection] = await queryDatabase<any>(
-        'SELECT * FROM user_collection WHERE user_id = ? AND ((identity_id = ? AND identity_id IS NOT NULL) OR (egoskill_id = ? AND egoskill_id IS NOT NULL))',
-        [user_id, identity_id || null, egoskill_id || null]
+        'SELECT * FROM user_collection WHERE user_id = ? AND ((identity_id = ? AND identity_id IS NOT NULL) OR (ego_id = ? AND ego_id IS NOT NULL))',
+        [user_id, identity_id || null, ego_id || null]
       );
 
       return {

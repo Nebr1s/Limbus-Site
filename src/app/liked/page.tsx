@@ -87,9 +87,9 @@ export default function LikedPage() {
                   likedAt: like.created_at,
                 });
               }
-            } else if (like.egoskill_id) {
+            } else if (like.ego_id) {
               // Fetch EGO details
-              const egoResponse = await egoApi.getById(like.egoskill_id);
+              const egoResponse = await egoApi.getById(like.ego_id);
               if (egoResponse.success) {
                 const ego = egoResponse.data as any;
                 items.push({
@@ -211,10 +211,10 @@ export default function LikedPage() {
         {likedItems.length === 0 ? (
           <div className="limbus-card p-12 text-center">
             <div className="text-6xl mb-4">🤍</div>
-            <h3 className="text-xl font-bold text-nero mb-2">
+            <h3 className="text-xl font-bold text-ripe-lemon mb-2">
               No Liked Items Yet
             </h3>
-            <p className="text-gray-400 mb-6">
+            <p className="text-accent-text mb-6">
               Start liking characters and EGOs to see them here!
             </p>
             <Link href="/search" className="limbus-button">

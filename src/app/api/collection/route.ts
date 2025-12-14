@@ -6,12 +6,12 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const userId = searchParams.get("userId");
     const identity_id = searchParams.get("identity_id");
-    const egoskill_id = searchParams.get("egoskill_id");
+    const ego_id = searchParams.get("ego_id");
     
     const filters: any = {};
     if (userId) filters.userId = parseInt(userId);
     if (identity_id) filters.identity_id = parseInt(identity_id);
-    if (egoskill_id) filters.egoskill_id = parseInt(egoskill_id);
+    if (ego_id) filters.ego_id = parseInt(ego_id);
     
     const response = await remoteCollectionApi.getAll(filters);
     
